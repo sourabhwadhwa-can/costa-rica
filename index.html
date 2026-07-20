@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Costa Rica — 9-Day Itinerary</title>
+<meta name="description" content="La Fortuna adventure + Guanacaste all-inclusive. 9-day Costa Rica itinerary." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #142820;
+    --muted: #4d6558;
+    --soft: #7a9184;
+    --line: #c9d9ce;
+    --paper: #eef4ef;
+    --panel: #f7faf7;
+    --explore: #1b6b48;
+    --explore-soft: #d8efe4;
+    --transition: #a35d10;
+    --transition-soft: #f3e4cc;
+    --resort: #1a5f8c;
+    --resort-soft: #d7e8f4;
+    --travel: #3f5248;
+    --or: #8a4f00;
+    --or-bg: #fff4df;
+    --opt: #1d6a42;
+    --opt-bg: #e5f5ec;
+    --rec: #2f4f8a;
+    --rec-bg: #e8eef8;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: Outfit, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse 90% 55% at 85% -5%, rgba(27, 107, 72, 0.16), transparent 55%),
+      radial-gradient(ellipse 70% 45% at -5% 30%, rgba(26, 95, 140, 0.1), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(163, 93, 16, 0.08), transparent 45%),
+      linear-gradient(180deg, #f4f8f4 0%, var(--paper) 40%, #e8f0ea 100%);
+    min-height: 100vh;
+  }
+
+  .wrap {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto 64px;
+  }
+
+  /* —— Hero —— */
+  .hero {
+    position: relative;
+    margin: 20px 0 28px;
+    padding: 36px 36px 32px;
+    border-radius: 28px;
+    overflow: hidden;
+    color: #f4faf6;
+    background:
+      linear-gradient(135deg, rgba(14, 56, 40, 0.92) 0%, rgba(22, 90, 62, 0.88) 48%, rgba(18, 72, 98, 0.9) 100%),
+      #0e3828;
+    animation: rise 0.7s ease both;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 8c-2 8-8 14-16 16 8 2 14 8 16 16 2-8 8-14 16-16-8-2-14-8-16-16z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -80px;
+    bottom: -100px;
+    border-radius: 50%;
+    border: 36px solid rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+  }
+
+  .hero-inner { position: relative; z-index: 1; }
+
+  .brand {
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(40px, 7vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin: 0 0 10px;
+  }
+
+  .brand span {
+    display: block;
+    font-size: 0.42em;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 10px;
+    font-family: Outfit, sans-serif;
+  }
+
+  .hero h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    max-width: 22ch;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .hero .lede {
+    margin: 0;
+    max-width: 46ch;
+    color: rgba(244, 250, 246, 0.78);
+    font-size: 15px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .fact {
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+  }
+
+  .fact b {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .fact span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  /* —— Toolbar —— */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    animation: rise 0.7s ease 0.08s both;
+  }
+
+  .keys { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .key {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+
+  .key-or { color: var(--or); background: var(--or-bg); }
+  .key-opt { color: var(--opt); background: var(--opt-bg); }
+  .key-rec { color: var(--rec); background: var(--rec-bg); }
+
+  button.print {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  button.print:hover { background: var(--explore); transform: translateY(-1px); }
+
+  /* —— Day spine —— */
+  .spine {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 6px;
+    margin-bottom: 28px;
+    animation: rise 0.7s ease 0.14s both;
+  }
+
+  .spine a {
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+    padding: 10px 4px 12px;
+    border-radius: 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .spine a:hover {
+    transform: translateY(-3px);
+    border-color: var(--explore);
+  }
+
+  .spine .d {
+    display: block;
+    color: var(--soft);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+
+  .spine .explore { box-shadow: inset 0 3px 0 var(--explore); }
+  .spine .transition { box-shadow: inset 0 3px 0 var(--transition); }
+  .spine .resort { box-shadow: inset 0 3px 0 var(--resort); }
+  .spine .travel { box-shadow: inset 0 3px 0 var(--travel); }
+
+  /* —— Days —— */
+  .days { display: grid; gap: 14px; }
+
+  .day {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    animation: rise 0.6s ease both;
+  }
+
+  .day:nth-child(1) { animation-delay: 0.16s; }
+  .day:nth-child(2) { animation-delay: 0.2s; }
+  .day:nth-child(3) { animation-delay: 0.24s; }
+  .day:nth-child(4) { animation-delay: 0.28s; }
+  .day:nth-child(5) { animation-delay: 0.32s; }
+  .day:nth-child(6) { animation-delay: 0.36s; }
+  .day:nth-child(7) { animation-delay: 0.4s; }
+  .day:nth-child(8) { animation-delay: 0.44s; }
+  .day:nth-child(9) { animation-delay: 0.48s; }
+
+  .day:hover { border-color: #b5c9bc; }
+
+  .day-rail {
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    border-right: 1px solid var(--line);
+  }
+
+  .day.explore .day-rail { background: var(--explore-soft); }
+  .day.transition .day-rail { background: var(--transition-soft); }
+  .day.resort .day-rail { background: var(--resort-soft); }
+  .day.travel .day-rail { background: #e4ebe6; }
+
+  .day-num {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  .day.explore .day-num { color: var(--explore); }
+  .day.transition .day-num { color: var(--transition); }
+  .day.resort .day-num { color: var(--resort); }
+  .day.travel .day-num { color: var(--travel); }
+
+  .phase {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .day-body { padding: 20px 22px 18px; }
+
+  .day-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  .day-head h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  tr + tr td { padding-top: 7px; }
+  td { vertical-align: top; padding: 0; }
+
+  td.t {
+    width: 10rem;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding-right: 14px;
+  }
+
+  td.a { font-size: 14.5px; }
+
+  .detail {
+    color: var(--soft);
+    font-size: 12.5px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+
+  .tag-or { color: var(--or); background: var(--or-bg); }
+  .tag-opt { color: var(--opt); background: var(--opt-bg); }
+  .tag-rec { color: var(--rec); background: var(--rec-bg); }
+
+  tr.alt td { background: var(--or-bg); }
+  tr.alt td.t { padding: 6px 14px 6px 8px; border-radius: 8px 0 0 8px; }
+  tr.alt td.a { padding: 6px 10px 6px 0; border-radius: 0 8px 8px 0; }
+
+  tr.opt td.a,
+  tr.rec td.a {
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  tr.opt td.a { background: var(--opt-bg); }
+  tr.rec td.a { background: var(--rec-bg); }
+
+  .nest { margin: 6px 0 4px; }
+
+  .note {
+    margin-top: 24px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--explore);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 13.5px;
+    animation: rise 0.6s ease 0.5s both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 720px) {
+    .wrap { width: min(100% - 20px, 880px); }
+    .hero { padding: 28px 22px 24px; border-radius: 22px; margin-top: 12px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .spine { grid-template-columns: repeat(3, 1fr); }
+    .day { grid-template-columns: 1fr; }
+    .day-rail {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 18px;
+    }
+    .day-num { font-size: 32px; }
+    .day-body { padding: 16px; }
+    td.t {
+      width: auto;
+      display: block;
+      padding-bottom: 2px;
+      white-space: normal;
+    }
+    td.a { display: block; }
+    tr.alt td.t,
+    tr.alt td.a {
+      display: block;
+      padding: 5px 10px;
+      border-radius: 0;
+    }
+    tr.alt td.t { border-radius: 8px 8px 0 0; padding-bottom: 0; }
+    tr.alt td.a { border-radius: 0 0 8px 8px; padding-top: 2px; }
+    button.print { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .wrap { width: 100%; margin: 0; }
+    .hero { break-after: avoid; }
+    button.print { display: none; }
+    .day { break-inside: avoid; box-shadow: none; }
+    .spine a { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="brand"><span>9 days · pura vida</span>Costa Rica</p>
+        <h1>La Fortuna adventure + Guanacaste all-inclusive</h1>
+        <p class="lede">Canyoning, rainforest, volcano, rafting, hot springs, waterfall — then relaxed coastal days. One shared outing during the resort stay.</p>
+
+        <div class="facts">
+          <div class="fact"><b>Days 1–5</b><span>Explore · 6 people</span></div>
+          <div class="fact"><b>Days 5–9</b><span>Resort · 8 people</span></div>
+          <div class="fact"><b>LIR</b><span>Arrive + depart</span></div>
+          <div class="fact"><b>1 outing</b><span>During resort</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="keys">
+        <span class="key key-or">OR / Alternative</span>
+        <span class="key key-opt">Optional</span>
+        <span class="key key-rec">Recommended</span>
+      </div>
+      <button class="print" type="button" onclick="window.print()">Print / PDF</button>
+    </div>
+
+    <nav class="spine" aria-label="Jump to day">
+      <a class="explore" href="#d1"><span class="d">Day 1</span>Arrive</a>
+      <a class="explore" href="#d2"><span class="d">Day 2</span>Canyon</a>
+      <a class="explore" href="#d3"><span class="d">Day 3</span>Volcano</a>
+      <a class="explore" href="#d4"><span class="d">Day 4</span>Raft</a>
+      <a class="transition" href="#d5"><span class="d">Day 5</span>Move</a>
+      <a class="resort" href="#d6"><span class="d">Day 6</span>Resort</a>
+      <a class="resort" href="#d7"><span class="d">Day 7</span>Coast</a>
+      <a class="resort" href="#d8"><span class="d">Day 8</span>Resort</a>
+      <a class="travel" href="#d9"><span class="d">Day 9</span>Depart</a>
+    </nav>
+
+    <div class="days">
+      <section class="day explore" id="d1">
+        <aside class="day-rail">
+          <div class="day-num">01</div>
+          <span class="phase">Explore</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>Arrival & coffee/chocolate</h2></div>
+          <table>
+            <tr><td class="t">9:00 a.m.</td><td class="a">Land at LIR</td></tr>
+            <tr><td class="t">10:30 a.m.–1:30 p.m.</td><td class="a">Private transfer to La Fortuna <span class="detail">[2.5–3 hr]</span></td></tr>
+            <tr><td class="t">1:30–2:45 p.m.</td><td class="a">Check-in and lunch</td></tr>
+            <tr><td class="t">3:00–5:30 p.m.</td><td class="a">Coffee & chocolate tour <span class="detail">[2–2.5 hr; light farm walking]</span></td></tr>
+            <tr><td class="t">7:00 p.m.</td><td class="a">Dinner and early night</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="day explore" id="d2">
+        <aside class="day-rail">
+          <div class="day-num">02</div>
+          <span class="phase">Explore</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>Canyoning & hot springs</h2></div>
+          <table>
+            <tr><td class="t">5:45 a.m.</td><td class="a">Light breakfast</td></tr>
+            <tr><td class="t">6:30 a.m.–12:30 p.m.</td><td class="a">Gravity Falls canyoning <span class="detail">[rappelling, swimming, climbing + waterfall jumps]</span></td></tr>
+            <tr class="alt"><td class="t"><span class="tag tag-or">OR</span></td><td class="a">Guided sloth/wildlife walk <span class="detail">[2 hr; easy walking]</span> + free morning</td></tr>
+            <tr><td class="t">1:00–4:00 p.m.</td><td class="a">Lunch, shower and rest</td></tr>
+            <tr><td class="t">5:00–9:30 p.m.</td><td class="a">Tabacón or Ecotermales hot springs + dinner</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="day explore" id="d3">
+        <aside class="day-rail">
+          <div class="day-num">03</div>
+          <span class="phase">Explore</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>Rainforest & volcano</h2></div>
+          <table>
+            <tr><td class="t">6:15 a.m.</td><td class="a">Breakfast</td></tr>
+            <tr><td class="t">7:00–9:30 a.m.</td><td class="a">Guided Mistico Hanging Bridges <span class="detail">[3.2 km; 2.5 hr]</span></td></tr>
+            <tr><td class="t">10:00–10:30 a.m.</td><td class="a">Transfer to Arenal 1968 <span class="detail">[20–30 min]</span></td></tr>
+            <tr><td class="t">10:30 a.m.–12:30 p.m.</td><td class="a">Longer lava-flow trail <span class="detail">[4.7 km; 2–2.5 hr]</span></td></tr>
+            <tr class="alt"><td class="t"><span class="tag tag-or">OR</span></td><td class="a">Shorter lava trail <span class="detail">[2.5 km; 1–1.5 hr]</span></td></tr>
+            <tr><td class="t">12:30–2:00 p.m.</td><td class="a">Lunch with volcano views</td></tr>
+            <tr><td class="t">2:00–4:30 p.m.</td><td class="a">Rest</td></tr>
+            <tr class="opt"><td class="t"></td><td class="a"><span class="tag tag-opt">Optional</span>5:00–7:00 p.m. Night jungle walk <span class="detail">[2 hr; frogs, reptiles + nocturnal wildlife]</span></td></tr>
+            <tr><td class="t">7:30 p.m.</td><td class="a">Dinner</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="day explore" id="d4">
+        <aside class="day-rail">
+          <div class="day-num">04</div>
+          <span class="phase">Explore</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>White-water rafting</h2></div>
+          <table>
+            <tr><td class="t">8:00 a.m.</td><td class="a">Breakfast</td></tr>
+            <tr><td class="t">9:15–9:45 a.m.</td><td class="a">Pickup</td></tr>
+            <tr><td class="t">10:00 a.m.–3:00 p.m.</td><td class="a">Balsa River Class II–III rafting <span class="detail">[about 10 km; 5 hr incl. lunch/transfers]</span></td></tr>
+            <tr class="alt"><td class="t"><span class="tag tag-or">OR</span></td><td class="a">Peñas Blancas safari float <span class="detail">[about 4 hr; calm wildlife river trip]</span></td></tr>
+            <tr><td class="t">3:30–6:30 p.m.</td><td class="a">Pool, town or rest</td></tr>
+            <tr><td class="t">7:00 p.m.</td><td class="a">Dinner</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="day transition" id="d5">
+        <aside class="day-rail">
+          <div class="day-num">05</div>
+          <span class="phase">Transition</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>Waterfall & resort transfer</h2></div>
+          <table>
+            <tr><td class="t">6:15 a.m.</td><td class="a">Pack and light breakfast</td></tr>
+            <tr><td class="t">7:00–9:00 a.m.</td><td class="a">La Fortuna Waterfall <span class="detail">[530 steps down + 530 up; 1.5–2 hr; optional swim]</span></td></tr>
+            <tr class="alt"><td class="t"><span class="tag tag-or">OR</span></td><td class="a">Upper viewpoint and café without the staircase</td></tr>
+            <tr><td class="t">9:15–10:15 a.m.</td><td class="a">Shower, change and check out</td></tr>
+            <tr><td class="t">10:30 a.m.–2:30/3:30 p.m.</td><td class="a">Transfer to Guanacaste resort <span class="detail">[about 3–4 hr; resort dependent]</span></td></tr>
+            <tr><td class="t">Afternoon</td><td class="a">Check-in and meet the fourth couple</td></tr>
+            <tr><td class="t">Evening</td><td class="a">Welcome drinks and group dinner</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="day resort" id="d6">
+        <aside class="day-rail">
+          <div class="day-num">06</div>
+          <span class="phase">Resort</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>Full all-inclusive</h2></div>
+          <table>
+            <tr class="opt"><td class="t"></td><td class="a"><span class="tag tag-opt">Optional</span>Before breakfast: gym, beach walk/run, tennis, kayak or paddleboard <span class="detail">[45–75 min]</span></td></tr>
+            <tr><td class="t">Morning</td><td class="a">Slow breakfast, beach and pool</td></tr>
+            <tr><td class="t">Afternoon</td><td class="a">Lunch, spa and resort activities</td></tr>
+            <tr><td class="t">Evening</td><td class="a">Group dinner and entertainment</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="day resort" id="d7">
+        <aside class="day-rail">
+          <div class="day-num">07</div>
+          <span class="phase">Resort · pick one</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>Resort & coastal activity</h2></div>
+          <table>
+            <tr><td class="t">Morning–12:30 p.m.</td><td class="a">Breakfast, pool and beach</td></tr>
+            <tr><td class="t">12:30 p.m.</td><td class="a">Early lunch</td></tr>
+            <tr class="rec"><td class="t"></td><td class="a"><span class="tag tag-rec">Recommended</span>1:30–6:00 p.m. Sunset catamaran <span class="detail">[about 4 hr; sailing, swimming, optional snorkelling/SUP + sunset]</span></td></tr>
+          </table>
+          <table class="nest">
+            <tr class="alt"><td class="t"><span class="tag tag-or">OR</span></td><td class="a">8:30 a.m.–12:30 p.m. Sea kayaking + snorkelling <span class="detail">[about 4 hr]</span></td></tr>
+            <tr class="alt"><td class="t"><span class="tag tag-or">OR</span></td><td class="a">8:00–10:00 a.m. Beginner surf lesson <span class="detail">[about 2 hr; tide dependent]</span></td></tr>
+            <tr class="alt"><td class="t"><span class="tag tag-or">OR</span></td><td class="a">Full day at the resort with included water activities</td></tr>
+          </table>
+          <table>
+            <tr><td class="t">Evening</td><td class="a">Resort dinner</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="day resort" id="d8">
+        <aside class="day-rail">
+          <div class="day-num">08</div>
+          <span class="phase">Resort</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>Full all-inclusive</h2></div>
+          <table>
+            <tr class="opt"><td class="t"></td><td class="a"><span class="tag tag-opt">Optional</span>Early activity: SUP, kayak, gym, beach run or nearby surf lesson <span class="detail">[1–2 hr]</span></td></tr>
+            <tr><td class="t">Morning</td><td class="a">Slow breakfast or brunch</td></tr>
+            <tr><td class="t">Daytime</td><td class="a">Pool, beach, spa and resort activities</td></tr>
+            <tr><td class="t">Sunset</td><td class="a">Group drinks</td></tr>
+            <tr><td class="t">Evening</td><td class="a">Final dinner</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="day travel" id="d9">
+        <aside class="day-rail">
+          <div class="day-num">09</div>
+          <span class="phase">Travel</span>
+        </aside>
+        <div class="day-body">
+          <div class="day-head"><h2>Checkout & departure</h2></div>
+          <table>
+            <tr><td class="t">Morning</td><td class="a">Breakfast and checkout</td></tr>
+            <tr><td class="t">Flight dependent</td><td class="a">Transfer to LIR</td></tr>
+            <tr><td class="t">Note</td><td class="a">Keep departure morning unplanned</td></tr>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <p class="note">Exact transfers and Day 7 departure point should be updated after the Guanacaste resort is selected.</p>
+  </div>
+</body>
+</html>
