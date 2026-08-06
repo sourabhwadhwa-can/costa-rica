@@ -625,14 +625,15 @@
     $("dtags").innerHTML=tagsFor(sel,c,set).map(t=>'<span class="dtag '+t.c+'">'+t.x+'</span>').join("");
     const c3=compute({...sel,exploreNights:3}), c4=compute({...sel,exploreNights:4});
     const depD=shift(sel.endDate,-c.total),eInP=shift(sel.endDate,-sel.aiNights),jInP=shift(sel.endDate,-sel.joinerNights);
-    const landE=c.availE?c.transportE+c.lodgingE+c.mealsE+c.actE:null;
+    // Explore-leg land costs don't need a Westin quote — only full explore totals do.
+    const landE=c.transportE+c.lodgingE+c.mealsE+c.actE;
     const pts=[];
     pts.push("✈️ <b>Home "+pretty(ret)+"</b> · fly out "+pretty(depD));
     pts.push("🌋 <b>Explore couples</b> · "+sel.exploreNights+"-night La Fortuna → Westin "+pretty(eInP)+" ("+sel.aiNights+"n)");
     pts.push(sel.package
       ? "🏖️ <b>Resort-only</b> · flight + hotel package · fly in "+pretty(jInP)+" · "+sel.joinerNights+" Westin nights (transfers incl.)"
       : "🏖️ <b>Resort-only</b> · separate flights + Westin · fly in "+pretty(jInP)+" · "+sel.joinerNights+" Westin nights");
-    if(landE!=null){
+    {
       let v="💰 Adventure leg ≈ <b>"+money(landE)+"</b>/couple beyond flights + resort";
       if(sel.exploreNights===3 && c3.exploreTotal!=null && c4.exploreTotal!=null) v+=" · <b>+"+money(c4.exploreTotal-c3.exploreTotal)+"</b> adds a 4th day";
       pts.push({v:v,val:true});
@@ -640,7 +641,7 @@
     $("desc-points").innerHTML=pts.map(p=>typeof p==="string"?"<li>"+p+"</li>":'<li class="val">'+p.v+"</li>").join("");
 
     const warn=$("availWarn");
-    if(!c.availE){ warn.style.display="block"; warn.textContent="⚠ No "+sel.aiNights+"-night Westin rate for a "+pshort(ret)+" checkout — explore-couple figures are hidden. Try 4 nights, another date, or add a rate in the rate tables."; }
+    if(!c.availE){ warn.style.display="block"; warn.textContent="⚠ No "+sel.aiNights+"-night Westin rate for a "+pshort(ret)+" checkout — Westin line and explore totals stay blank until you paste a rate (or pick another date). Flights and the explore-leg subtotal still show."; }
     else if(!c.availJ){ warn.style.display="block"; warn.textContent=sel.package
       ?"⚠ No "+sel.joinerNights+"-night resort package for this date — enter a CAD/couple figure in the package rate table or Edit numbers."
       :"⚠ No "+sel.joinerNights+"-night resort-only rate for this date."; }
@@ -726,8 +727,8 @@
       h+='<tr class="subrow" style="opacity:'+(inc?1:.5)+'"><th>↳ '+chk+x.name+' <span class="muted">('+pshort(dt)+')</span>'+(dropped?' <span class="pill">dropped</span>':'')+'</th>'+
         '<td class="num">'+edCell(inc?money(x.cad):'—', cadInput('data-actcad="'+i+'"',x.cad,'CAD/couple'))+'</td><td class="num">—</td><td class="col-basis basis">Day '+dayNum+'</td><td class="col-book">'+bk("Book",viator(x.q))+'</td></tr>';
     });}
-    const landE=c.availE?c.transportE+c.lodgingE+c.mealsE+c.actE:null;
-    h+='<tr class="subtot advsub"><th class="comp">Explore-leg subtotal<span class="advlbl">the whole La Fortuna adventure</span></th><td class="num">'+(landE==null?'—':money(landE))+'</td><td class="num">—</td><td class="col-basis basis">All the extra an explore couple spends beyond flights &amp; the resort — tours, lodging, meals &amp; transfers. A little more buys a lot more experience.</td><td class="col-book"></td></tr>';
+    const landE=c.transportE+c.lodgingE+c.mealsE+c.actE;
+    h+='<tr class="subtot advsub"><th class="comp">Explore-leg subtotal<span class="advlbl">the whole La Fortuna adventure</span></th><td class="num">'+money(landE)+'</td><td class="num">—</td><td class="col-basis basis">All the extra an explore couple spends beyond flights &amp; the resort — tours, lodging, meals &amp; transfers. A little more buys a lot more experience.</td><td class="col-book"></td></tr>';
     // Westin — resort column blank when package mode
     h+=mainRow("westin",'Westin all-inclusive <span class="tag ver">Marriott</span>',
       edCell(money(c.wEcad), c.availE?cadInput('data-wcad="exp"',c.wEcad,'CAD/couple incl. tax'):'n/a'),
