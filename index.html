@@ -64,6 +64,12 @@
   .tg input{width:16px;height:16px;accent-color:var(--ocean);cursor:pointer}
   .tg.disabled{opacity:.45;cursor:not-allowed} .tg.disabled input{cursor:not-allowed}
 
+  .help-note{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line);font-size:13.5px;line-height:1.55}
+  .help-note b{color:var(--ink)}
+  .help-snap{margin:10px 0 0;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);font-size:13px;line-height:1.5;color:var(--ink)}
+  .footer-help .srcs{font-size:13px;gap:8px 12px}
+  .footer-help .srcs a{font-weight:650}
+
   .desc{margin-top:12px;padding:10px 12px;border-radius:var(--r-sm);background:var(--sand);border:1px solid var(--line);border-left:4px solid var(--coral)}
   .desc .dtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:0}
   .dtag{font-size:10.5px;font-weight:750;padding:2px 7px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
@@ -216,7 +222,7 @@
     .kicker{font-size:10px;letter-spacing:.1em}
     .grid-ctrl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     label.fld .fld-full{display:none} label.fld .fld-short{display:inline}
-    label.fld{font-size:11px}
+    label.fld{font-size:10px;line-height:1.2}
     select,input[type=number],input[type=text]{font-size:13.5px;padding:7px 7px}
     .sec-head .sub{display:none}
     .sec-head.break-head h2{font-size:15px}
@@ -262,7 +268,12 @@
     body.edit .rw input{width:100%;max-width:72px;font-size:12px;padding:3px 4px}
     body.edit .rw .xs{font-size:9px}
     .tabs{gap:5px;padding:7px 0} .tab-btn{padding:7px 12px;font-size:13px}
-    .toggles{gap:8px 12px;margin-top:10px} .tg{font-size:12.5px}
+    .toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px;align-items:start}
+    .tg{font-size:12px;line-height:1.25;align-items:flex-start}
+    .tg input{margin-top:1px;flex:0 0 auto}
+    .help-note,.help-snap{font-size:14px;line-height:1.55;padding:12px}
+    .footer-help .srcs{font-size:13.5px;row-gap:10px}
+    .footer-help .srcs a{padding:4px 0}
     td.misc-cell{max-width:none}
     .subrow th{padding-left:12px;font-size:11px}
     .wrap{overflow-x:hidden}
@@ -298,17 +309,16 @@
       <div class="grid-ctrl">
         <label class="fld"><span class="fld-full">Return date (fly home from LIR)</span><span class="fld-short">Return date</span>
           <select id="endDate"></select></label>
-        <label class="fld"><span class="fld-full">Explore leg length</span><span class="fld-short">Explore nights</span>
+        <label class="fld"><span class="fld-full">Explore-couple nights</span><span class="fld-short">Explore-couple nights</span>
           <select id="exploreNights"><option value="3">3 nights — compressed</option><option value="4" selected>4 nights — full route</option></select></label>
-        <label class="fld"><span class="fld-full">Explore couples · Westin nights</span><span class="fld-short">Explore · Westin</span>
+        <label class="fld"><span class="fld-full">Explore couple · Westin nights</span><span class="fld-short">Explore couple Westin nights</span>
           <select id="aiNights"><option value="3" selected>3 nights</option><option value="4">4 nights</option></select></label>
-        <label class="fld"><span class="fld-full">Resort-only couples · Westin nights</span><span class="fld-short">Resort · Westin</span>
+        <label class="fld"><span class="fld-full">Resort-only couple · Westin</span><span class="fld-short">Resort-only couple Westin</span>
           <select id="joinerNights"><option value="3">3 nights</option><option value="4" selected>4 nights</option></select></label>
       </div>
       <div class="toggles">
         <label class="tg"><input type="checkbox" id="tCatamaran" checked> Sunset catamaran</label>
         <label class="tg"><input type="checkbox" id="tPackage"> Resort-only: flight + hotel package</label>
-        <label class="tg" id="tgTransfer"><input type="checkbox" id="tTransfer"> Add resort-only transfer</label>
       </div>
       <div class="warnbox" id="availWarn" style="display:none"></div>
     </section>
@@ -341,7 +351,7 @@
         <label>USD → CAD rate (Westin source rate only)<input type="number" id="a-fx" step="0.001"></label>
         <label>Resort tax / fees (%)<input type="number" id="a-tax" step="1"></label>
       </div>
-      <p class="break-legend"><span class="tag ver">Verified</span> live quote · <span class="tag est">Est</span> planning guess · <span class="tag opt">Opt</span> optional add-on. Tap ▶ to expand Transport / Meals / Tours. Use <b>Edit</b> for CAD/couple overrides, or change the <b>Flight &amp; Westin rate tables</b> below — those feed this breakdown.</p>
+      <p class="break-legend"><span class="tag ver">Verified</span> live quote · <span class="tag est">Est</span> planning guess · <span class="tag opt">Opt</span> optional add-on. Tap ▶ to expand transit / meals / activities. Use <b>Edit</b> for CAD/couple overrides, or change the <b>Flight &amp; Westin rate tables</b> below — those feed this breakdown.</p>
     </section>
 
     <details class="plan-snap">
@@ -403,11 +413,11 @@
       </div>
     </details>
 
-    <section style="margin-top:20px">
+    <section class="footer-help" style="margin-top:20px">
       <div class="actions"><button class="btn" id="printBtn">🖨️ Print / PDF</button><button class="btn" id="resetBtn">↺ Reset</button></div>
-      <div class="note" style="margin-top:12px"><b>How to read this.</b> Costs are per couple, two adults, CAD. By default resort-only couples are costed as <b>separate</b> Kayak flights + Marriott Westin (+ optional transfer). Tick <b>Resort-only: flight + hotel package</b> to swap those three lines for one air+hotel package figure (transfers included). Explore couples always stay unbundled. <span class="tag est" style="vertical-align:baseline">Estimate</span> lines are planning figures — hit <b>Edit numbers</b> and drop in real quotes. Your edits are saved in this browser.</div>
-      <p class="small muted" style="margin-top:12px" id="snapshot"></p>
-      <div class="srcs" style="margin-top:5px"><span class="muted">Sources:</span>
+      <div class="note help-note" style="margin-top:12px"><b>How to read this.</b> Costs are per couple (2 adults), CAD. Resort-only defaults to separate flights + Westin. Turn on <b>flight + hotel package</b> to use one air+hotel figure instead. Explore couples stay unbundled. <span class="tag est" style="vertical-align:baseline">Est</span> lines are planning guesses — use <b>Edit</b> or the rate tables to drop in real quotes. Edits save in this browser.</div>
+      <p class="help-snap" id="snapshot"></p>
+      <div class="srcs" style="margin-top:8px"><span class="muted">Sources:</span>
         <a href="https://www.marriott.com/en-us/hotels/lirwi-the-westin-reserva-conchal-an-all-inclusive-golf-resort-and-spa/overview/" target="_blank" rel="noopener">Marriott</a>
         <a href="https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020" target="_blank" rel="noopener">Costco Travel</a>
         <a href="https://www.expedia.com/Cabo-Velas-Hotels-The-Westin-Reserva-Conchal.h4151182.Hotel-Information" target="_blank" rel="noopener">Expedia</a>
@@ -650,8 +660,8 @@
     fillDateSelects();
     $("endDate").value=sel.endDate; $("exploreNights").value=sel.exploreNights; $("aiNights").value=sel.aiNights; $("joinerNights").value=sel.joinerNights;
     $("tCatamaran").checked=sel.catamaran; $("tPackage").checked=!!sel.package;
-    $("tTransfer").checked=sel.transfer; $("tTransfer").disabled=!!sel.package;
-    $("tgTransfer").classList.toggle("disabled",!!sel.package);
+    // Transfer toggle removed from Planner UI — keep off unless somehow set in saved state; package mode forces off.
+    if(sel.package) sel.transfer=false;
     document.body.classList.toggle("edit",sel.edit); $("editBtn").classList.toggle("on",sel.edit);
     $("editBtn").innerHTML=sel.edit
       ?'<span class="ed-full">✓ Editing — done</span><span class="ed-short">✓ Done</span>'
@@ -754,7 +764,7 @@
         :'Explore couples fly the full '+total+'-night trip; resort-only fly the shorter Westin window. Morning YYZ out, LIR after 3 p.m.',
       bk("Kayak",kayakE));
     // Transport (expandable → two legs)
-    h+=parentRow("transport","Explore transport",c.transportE,"Shared shuttles, per couple. Tap to itemise.");
+    h+=parentRow("transport","Explore-leg transit",c.transportE,"Shared shuttles, per couple. Tap to itemise.");
     if(showTr){
       h+=sub("LIR → La Fortuna <span class='muted'>("+pshort(eDep)+")</span>", edCell(money(a.transportLIR), cadInput('data-tr="lir"',a.transportLIR,'CAD/couple')), "Arrival day · ~2.5–3 hr", bk("Shuttles",viator("LIR airport to La Fortuna private transfer")));
       h+=sub("La Fortuna → Westin <span class='muted'>("+pshort(eIn)+")</span>", edCell(money(a.transportWestin), cadInput('data-tr="wes"',a.transportWestin,'CAD/couple')), "Transfer day · ~3–4 hr", bk("Shuttles",viator("La Fortuna to Playa Conchal Westin transfer")));
@@ -764,7 +774,7 @@
       edCell(money(c.lodgingE), cadInput('data-lodge="1"',c.lodgingE,'CAD/couple, stay')),'—',
       sel.exploreNights+' nights ('+pshort(eDep)+' → '+pshort(eIn)+'), per couple. Both couples ≈ '+money(c.lodgingE*2)+' total — 2 rooms or one shared villa.', bk("Airbnb",airbnb));
     // Meals (expandable)
-    h+=parentRow("meals","Meals (explore days)",c.mealsE,(sel.exploreNights+1)+" days incl. check-in morning · tap to itemise");
+    h+=parentRow("meals","Explore-leg meals",c.mealsE,(sel.exploreNights+1)+" days incl. check-in morning · tap to itemise");
     if(showM){
       for(let i=0;i<sel.exploreNights;i++){ const dt=shift(d,-total+i);
         h+=sub("Day "+(i+1)+" ("+pshort(dt)+") — "+(i===0?"arrival, lunch + dinner":"lunch + dinner"), edCell(money(a.mealsDay[i]||0), cadInput('data-meal="'+i+'"',a.mealsDay[i]||0,'CAD/couple')),"");
@@ -772,7 +782,7 @@
       h+=sub("Check-in day ("+pshort(eIn)+") — breakfast + lunch <span class='pill'>Westin dinner incl.</span>", edCell(money(a.checkinMeal||0), cadInput('data-cmeal="1"',a.checkinMeal||0,'CAD/couple')),"");
     }
     // Tours (expandable)
-    h+=parentRow("tours","Tours &amp; activities",c.actE,(sel.exploreNights===3?"Compressed":"Full")+" · "+a.activities.filter(x=>actInc(x,sel.exploreNights)).length+" activities · tap to itemise");
+    h+=parentRow("tours","Explore-leg activities",c.actE,(sel.exploreNights===3?"Compressed":"Full")+" · "+a.activities.filter(x=>actInc(x,sel.exploreNights)).length+" activities · tap to itemise");
     if(showT){ a.activities.forEach((x,i)=>{
       const inc=actInc(x,sel.exploreNights), dropped=sel.exploreNights===3&&x.drop3;
       const dayNum=x.transfer?(sel.exploreNights+1):x.day, dt=shift(d,-total+(dayNum-1));
@@ -808,7 +818,7 @@
     if(!sel.package){
       h+=mainRow("transfer",'Resort-only airport transfer <span class="tag opt">Opt</span>','—',
         edCell(c.transferJ?money(c.transferJ):'—', cadInput('data-cad="transfer"',c.transferJ||a.transferJ,'CAD/couple')),
-        sel.transfer?"LIR ⇄ Westin shuttle, per couple round trip.":"Usually included with Costco / all-inclusive-only bookings. Tick \"Add resort-only transfer\" above.", bk("Costco","https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020"));
+        sel.transfer?"LIR ⇄ Westin shuttle, per couple round trip.":"Usually included with Costco / all-inclusive packages. Left off in Planner (add via Edit Misc if needed).", bk("Costco","https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020"));
     }
     h+=parentRow("misc",'Misc &amp; extras',c.miscE,"Add anything we missed · scope sets who pays · tap to itemise &amp; add",'<span class="tag opt">Custom</span>',c.miscJ);
     if(showMisc){
@@ -1022,7 +1032,6 @@
     $("joinerNights").onchange=e=>{ sel.joinerNights=+e.target.value; render(); };
     $("tCatamaran").onchange=e=>{ sel.catamaran=e.target.checked; render(); };
     $("tPackage").onchange=e=>{ sel.package=e.target.checked; if(sel.package) sel.transfer=false; syncControls(); render(); };
-    $("tTransfer").onchange=e=>{ if(sel.package){ e.target.checked=false; return; } sel.transfer=e.target.checked; render(); };
     $("editBtn").onclick=()=>{ sel.edit=!sel.edit; if(sel.edit){sel.expTransport=true;sel.expMeals=true;sel.expTours=true;sel.expMisc=true;} syncControls(); render(); };
     $("a-fx").onchange=e=>{ a.fx=parseFloat(e.target.value)||1; render(); };
     $("a-tax").onchange=e=>{ a.tax=parseFloat(e.target.value)||0; render(); };
