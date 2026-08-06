@@ -12,7 +12,9 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  # Use GitHub's conventional Pages group so pushes cannot queue competing
+  # production deployments against the same Pages environment.
+  group: pages
   cancel-in-progress: true
 
 jobs:
