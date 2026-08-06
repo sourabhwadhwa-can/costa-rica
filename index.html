@@ -193,6 +193,10 @@
   .warnbox{background:rgba(194,65,12,.09);border:1px solid rgba(194,65,12,.3);color:var(--warn);border-radius:var(--r-sm);padding:9px 12px;font-size:13px;font-weight:600;margin-top:11px}
   .srcs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px} hr.soft{border:0;border-top:1px solid var(--line-soft);margin:14px 0}
 
+  .ed-btn .ed-short{display:none}
+  .hd-short{display:none}
+  .break-unit{display:none;font-size:11.5px;font-weight:650;color:var(--ink-soft);margin:0 0 8px}
+
   @media(max-width:900px){
     .grid-ctrl{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   }
@@ -208,8 +212,13 @@
     select,input[type=number],input[type=text]{font-size:13.5px;padding:7px 7px}
     .sec-head .sub{display:none}
     .sec-head.break-head h2{font-size:15px}
-    .ed-btn{padding:10px 12px;font-size:14px}
-    .ed-btn .ed-full{display:none} .ed-btn .ed-short{display:inline}
+    .break-unit{display:block}
+    .ed-btn{
+      display:block;width:100%;padding:11px 12px;font-size:14px;font-weight:800;
+      background:var(--ocean);border-color:var(--ocean);color:#fff;
+    }
+    .ed-btn .ed-full{display:none!important}
+    .ed-btn .ed-short{display:inline!important}
     .summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:9px 10px}
     .sm-div{display:none}
     .sm{align-items:center;text-align:center;gap:1px}
@@ -223,15 +232,19 @@
     .break-tbl table{table-layout:fixed;width:100%;font-size:12px}
     .break-tbl th,.break-tbl td{padding:6px 5px;font-size:12px;vertical-align:middle}
     .break-tbl th:first-child,.break-tbl td:first-child,
-    .break-tbl th.comp,.break-tbl td.comp{width:46%;font-size:11px;font-weight:600;white-space:normal;word-break:break-word;line-height:1.25}
-    .break-tbl th.num,.break-tbl td.num{width:27%;font-size:12px;padding-left:2px;padding-right:4px}
+    .break-tbl th.comp,.break-tbl td.comp{width:42%;font-size:11px;font-weight:600;white-space:normal;word-break:break-word;line-height:1.25}
+    .break-tbl th.num,.break-tbl td.num{width:29%;font-size:11.5px;padding-left:2px;padding-right:4px}
+    .break-tbl th.num{white-space:normal;line-height:1.15}
+    .break-tbl .col-head{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+    .break-tbl .col-lab{font-size:9.5px;font-weight:750;text-transform:uppercase;letter-spacing:.02em;color:var(--ink-soft)}
     .break-tbl .tag{font-size:8.5px;padding:0 4px;letter-spacing:0}
     .break-tbl .more{font-size:9.5px;padding:0 5px;margin-left:3px}
-    .break-tbl .advlbl{font-size:9.5px;margin-top:3px;font-weight:600}
+    .break-tbl .advlbl{font-size:9px;margin-top:3px;font-weight:600}
     .break-tbl .grandtot td,.break-tbl .grandtot th{font-size:13px}
     .break-tbl .exp-row .lbl{flex-wrap:wrap;gap:3px}
     .col-basis,.col-book{display:none}
-    .hd-full{display:none} .hd-short{display:inline}
+    .hd-full{display:none!important}
+    .hd-short{display:inline!important}
     .more{display:inline-flex} .detail.open{display:table-row}
     .detail td{font-size:11px;white-space:normal}
     body.edit .rw{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
@@ -243,8 +256,6 @@
     .subrow th{padding-left:12px;font-size:11px}
     .wrap{overflow-x:hidden}
   }
-  .ed-btn .ed-short{display:none}
-  .hd-short{display:none}
   @media print{
     body{background:#fff} .hero{background:#0a545d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .tabs,.actions,.btnlink,.toast,.ed-btn,.more{display:none!important} .tab-panel[hidden]{display:block!important} details.sec{break-inside:avoid}
@@ -302,13 +313,14 @@
     <section class="card pad break">
       <div class="sec-head break-head">
         <div class="break-titles"><h2>Cost breakdown</h2><span class="sub">Per couple, CAD</span></div>
-        <button class="btn ed-btn" id="editBtn"><span class="ed-full">✏️ Edit numbers</span><span class="ed-short">✏️ Edit</span></button>
+        <button type="button" class="btn ed-btn" id="editBtn"><span class="ed-full">✏️ Edit numbers</span><span class="ed-short">✏️ Edit numbers</span></button>
       </div>
+      <p class="break-unit">All amounts below are <b>per couple</b> (2 adults), CAD.</p>
       <div class="tbl-wrap break-tbl"><table>
         <thead><tr>
           <th class="comp">Component</th>
-          <th class="num"><span class="dot explore"></span><span class="hd-full">Explore</span><span class="hd-short">Expl.</span></th>
-          <th class="num"><span class="dot resort"></span><span class="hd-full">Resort-only</span><span class="hd-short">Resort</span></th>
+          <th class="num"><span class="col-head"><span class="dot explore"></span><span class="col-lab hd-full">Explore</span><span class="col-lab hd-short">Explore</span></span></th>
+          <th class="num"><span class="col-head"><span class="dot resort"></span><span class="col-lab hd-full">Resort-only</span><span class="col-lab hd-short">Resort</span></span></th>
           <th class="col-basis">Basis</th>
           <th class="col-book">Book</th>
         </tr></thead>
@@ -467,12 +479,12 @@
       "2027-02-15":{3:null,4:3616},"2027-02-16":{3:2589,4:3616},"2027-02-17":{3:2589,4:3452},
       "2027-02-18":{3:null,4:null},"2027-02-21":{3:2178,4:2904}
     },
-    // CAD / adult RT. Feb 15–17 & 21 = Google Flights snapshot Aug 2026. Feb 18 = provisional (midweek Feb 16) until live Kayak paste.
+    // CAD / adult RT. Feb 15–17 & 21 = Google Flights snapshot Aug 2026. Feb 18 = CA$1,200/couple (CA$600/adult).
     flights:{
       "2027-02-15":{6:630,7:660,8:736,joiner:652},
       "2027-02-16":{6:630,7:630,8:630,joiner:737},
       "2027-02-17":{6:674,7:652,8:652,joiner:964},
-      "2027-02-18":{6:630,7:630,8:630,joiner:737},
+      "2027-02-18":{6:600,7:600,8:600,joiner:600},
       "2027-02-21":{6:1123,7:1074,8:1254,joiner:942}
     },
     packages:{} // filled below: Costco where quoted, else Kayak+Marriott fallback
@@ -492,8 +504,8 @@
   const SEL_DEF={endDate:"2027-02-21",exploreNights:4,aiNights:4,joinerNights:4,catamaran:true,package:false,transfer:false,edit:false,expTransport:false,expMeals:false,expTours:false,expMisc:false,tab:"plan"};
   const CMP_DEF={date:"all",eN:"4",aiN:"4",jN:4,availOnly:false,sortKey:"group",sortDir:"asc"};
   const DATES=["2027-02-15","2027-02-16","2027-02-17","2027-02-18","2027-02-21"];
-  const FLIGHT_VERIFIED=new Set(["2027-02-15","2027-02-16","2027-02-17","2027-02-21"]);
-  const VER=15;   // bump when the cost data shape/defaults change; stale saved cost data is then ignored (prevents blank rows)
+  const FLIGHT_VERIFIED=new Set(["2027-02-15","2027-02-16","2027-02-17","2027-02-18","2027-02-21"]);
+  const VER=16;   // bump when the cost data shape/defaults change; stale saved cost data is then ignored (prevents blank rows)
 
   let a={}, sel={}, cmp={}, itin={}, openDetails=new Set();
   function resetState(){ a=JSON.parse(JSON.stringify(DEFAULTS)); sel=JSON.parse(JSON.stringify(SEL_DEF)); cmp=JSON.parse(JSON.stringify(CMP_DEF)); itin={endDate:sel.endDate,exploreNights:sel.exploreNights,aiNights:sel.aiNights,joinerNights:sel.joinerNights,catamaran:true}; }
@@ -599,7 +611,7 @@
     document.body.classList.toggle("edit",sel.edit); $("editBtn").classList.toggle("on",sel.edit);
     $("editBtn").innerHTML=sel.edit
       ?'<span class="ed-full">✓ Editing — done</span><span class="ed-short">✓ Done</span>'
-      :'<span class="ed-full">✏️ Edit numbers</span><span class="ed-short">✏️ Edit</span>';
+      :'<span class="ed-full">✏️ Edit numbers</span><span class="ed-short">✏️ Edit numbers</span>';
     $("a-fx").value=a.fx; $("a-tax").value=a.tax;
     $("f-date").value=cmp.date; $("f-eN").value=cmp.eN; $("f-aiN").value=cmp.aiN; $("f-jN").value=cmp.jN; $("f-avail").checked=cmp.availOnly;
     $("i-date").value=itin.endDate; $("i-eN").value=itin.exploreNights; $("i-aiN").value=itin.aiNights; $("i-jN").value=itin.joinerNights;
@@ -613,14 +625,15 @@
     $("dtags").innerHTML=tagsFor(sel,c,set).map(t=>'<span class="dtag '+t.c+'">'+t.x+'</span>').join("");
     const c3=compute({...sel,exploreNights:3}), c4=compute({...sel,exploreNights:4});
     const depD=shift(sel.endDate,-c.total),eInP=shift(sel.endDate,-sel.aiNights),jInP=shift(sel.endDate,-sel.joinerNights);
-    const landE=c.availE?c.transportE+c.lodgingE+c.mealsE+c.actE:null;
+    // Explore-leg land costs don't need a Westin quote — only full explore totals do.
+    const landE=c.transportE+c.lodgingE+c.mealsE+c.actE;
     const pts=[];
     pts.push("✈️ <b>Home "+pretty(ret)+"</b> · fly out "+pretty(depD));
     pts.push("🌋 <b>Explore couples</b> · "+sel.exploreNights+"-night La Fortuna → Westin "+pretty(eInP)+" ("+sel.aiNights+"n)");
     pts.push(sel.package
       ? "🏖️ <b>Resort-only</b> · flight + hotel package · fly in "+pretty(jInP)+" · "+sel.joinerNights+" Westin nights (transfers incl.)"
       : "🏖️ <b>Resort-only</b> · separate flights + Westin · fly in "+pretty(jInP)+" · "+sel.joinerNights+" Westin nights");
-    if(landE!=null){
+    {
       let v="💰 Adventure leg ≈ <b>"+money(landE)+"</b>/couple beyond flights + resort";
       if(sel.exploreNights===3 && c3.exploreTotal!=null && c4.exploreTotal!=null) v+=" · <b>+"+money(c4.exploreTotal-c3.exploreTotal)+"</b> adds a 4th day";
       pts.push({v:v,val:true});
@@ -628,16 +641,16 @@
     $("desc-points").innerHTML=pts.map(p=>typeof p==="string"?"<li>"+p+"</li>":'<li class="val">'+p.v+"</li>").join("");
 
     const warn=$("availWarn");
-    if(!c.availE){ warn.style.display="block"; warn.textContent="⚠ No "+sel.aiNights+"-night Westin rate for a "+pshort(ret)+" checkout — explore-couple figures are hidden. Try 4 nights, another date, or add a rate in the rate tables."; }
+    if(!c.availE){ warn.style.display="block"; warn.textContent="⚠ No "+sel.aiNights+"-night Westin rate for a "+pshort(ret)+" checkout — Westin line and explore totals stay blank until you paste a rate (or pick another date). Flights and the explore-leg subtotal still show."; }
     else if(!c.availJ){ warn.style.display="block"; warn.textContent=sel.package
       ?"⚠ No "+sel.joinerNights+"-night resort package for this date — enter a CAD/couple figure in the package rate table or Edit numbers."
       :"⚠ No "+sel.joinerNights+"-night resort-only rate for this date."; }
     else warn.style.display="none";
 
     $("s-explore").textContent=money(c.exploreTotal); $("s-resort").textContent=money(c.resortTotal); $("s-group").textContent=money(c.groupTotal);
-    $("s-explore-pp").textContent=c.exploreTotal!=null?"("+money(c.exploreTotal/2)+"/person)":"";
-    $("s-resort-pp").textContent=c.resortTotal!=null?"("+money(c.resortTotal/2)+"/person)":"";
-    $("s-group-pp").textContent=c.groupTotal!=null?"(8 adults)":"";
+    $("s-explore-pp").textContent=c.exploreTotal!=null?"("+money(c.exploreTotal/2)+"/person · per couple)":"";
+    $("s-resort-pp").textContent=c.resortTotal!=null?"("+money(c.resortTotal/2)+"/person · per couple)":"";
+    $("s-group-pp").textContent=c.groupTotal!=null?"(8 adults · 4 couples)":"";
 
     const eDep=shift(sel.endDate,-c.total),eIn=shift(sel.endDate,-sel.aiNights),jIn=shift(sel.endDate,-sel.joinerNights);
     $("timing-sub").textContent="Everyone flies home "+pretty(ret)+" (LIR after 3 p.m.)";
@@ -714,8 +727,8 @@
       h+='<tr class="subrow" style="opacity:'+(inc?1:.5)+'"><th>↳ '+chk+x.name+' <span class="muted">('+pshort(dt)+')</span>'+(dropped?' <span class="pill">dropped</span>':'')+'</th>'+
         '<td class="num">'+edCell(inc?money(x.cad):'—', cadInput('data-actcad="'+i+'"',x.cad,'CAD/couple'))+'</td><td class="num">—</td><td class="col-basis basis">Day '+dayNum+'</td><td class="col-book">'+bk("Book",viator(x.q))+'</td></tr>';
     });}
-    const landE=c.availE?c.transportE+c.lodgingE+c.mealsE+c.actE:null;
-    h+='<tr class="subtot advsub"><th class="comp">Explore-leg subtotal<span class="advlbl">the whole La Fortuna adventure</span></th><td class="num">'+(landE==null?'—':money(landE))+'</td><td class="num">—</td><td class="col-basis basis">All the extra an explore couple spends beyond flights &amp; the resort — tours, lodging, meals &amp; transfers. A little more buys a lot more experience.</td><td class="col-book"></td></tr>';
+    const landE=c.transportE+c.lodgingE+c.mealsE+c.actE;
+    h+='<tr class="subtot advsub"><th class="comp">Explore-leg subtotal<span class="advlbl">the whole La Fortuna adventure</span></th><td class="num">'+money(landE)+'</td><td class="num">—</td><td class="col-basis basis">All the extra an explore couple spends beyond flights &amp; the resort — tours, lodging, meals &amp; transfers. A little more buys a lot more experience.</td><td class="col-book"></td></tr>';
     // Westin — resort column blank when package mode
     h+=mainRow("westin",'Westin all-inclusive <span class="tag ver">Marriott</span>',
       edCell(money(c.wEcad), c.availE?cadInput('data-wcad="exp"',c.wEcad,'CAD/couple incl. tax'):'n/a'),
@@ -973,7 +986,7 @@
     $("i-jN").onchange=e=>{ itin.joinerNights=+e.target.value; renderItinTab(); saveState(); };
     $("printBtn").onclick=()=>window.print();
     $("resetBtn").onclick=()=>{ resetState(); openDetails.clear(); try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} try{localStorage.removeItem("crtp8");}catch(e){} syncControls(); render(); toast("Reset to defaults"); };
-    $("snapshot").innerHTML="Pricing snapshot Aug 2026. Westin land = Marriott where quoted (Feb 15–17 & 21); Feb 18 Westin still blank — paste a rate to unlock totals. Flights: verified Google Flights for Feb 15–17 & 21; Feb 18 is a provisional midweek estimate — open Kayak links in the flight table and paste live CAD/adult. Resort packages = Costco where quoted (4-night Feb 11–15 / 12–16 / 13–17). Confirm live before booking.";
+    $("snapshot").innerHTML="Pricing snapshot Aug 2026. Costs are per couple (2 adults) unless noted. Westin land = Marriott where quoted (Feb 15–17 & 21); Feb 18 Westin still blank — paste a rate to unlock totals. Flights: verified for Feb 15–17 & 21; Feb 18 = CA$1,200/couple (CA$600/adult). Resort packages = Costco where quoted (4-night Feb 11–15 / 12–16 / 13–17). Confirm live before booking.";
   }
   let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2000); }
 
