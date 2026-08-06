@@ -156,6 +156,9 @@
   .timing-tbl th.when{width:28%}
   .timing-tbl td{font-size:12.5px;line-height:1.35;white-space:normal}
   .timing-tbl .dot{margin-right:3px}
+  .timing-tbl tr.leave th,.timing-tbl tr.leave td{background:color-mix(in srgb,var(--teal) 8%,transparent);font-weight:650}
+  .leave-note{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--ink-soft)}
+  .leave-note b{color:var(--ink)}
   .rate-edit{display:inline-flex;align-items:center;justify-content:flex-end;gap:3px;width:100%}
   .rate-edit input{width:78px;max-width:100%;text-align:right;padding:5px 6px;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink)}
   .rate-edit input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
@@ -356,6 +359,7 @@
         </tr></thead>
         <tbody id="timing-body"></tbody>
       </table></div>
+      <p class="leave-note" id="leave-note"></p>
       <div class="note" style="margin-top:11px" id="squeeze-note"></div>
     </section>
 
@@ -553,6 +557,29 @@
   const pshort=d=>MO[d.getUTCMonth()]+" "+d.getUTCDate();
   const viator=q=>"https://www.viator.com/searchResults/all?text="+encodeURIComponent(q);
 
+  // Shared office PTO already booked for everyone (Family Day Mon Feb 15, 2027) — not counted as trip leave.
+  const SHARED_PTO=new Set(["2027-02-15"]);
+  function isLeaveDay(d){
+    const wd=d.getUTCDay();
+    if(wd===0||wd===6) return false; // weekends
+    if(SHARED_PTO.has(iso(d))) return false;
+    return true;
+  }
+  /** Weekdays from fly-out through fly-home (inclusive), minus weekends & shared PTO. */
+  function leaveBetween(start,end){
+    const days=[]; const cur=new Date(start.getTime());
+    while(cur.getTime()<=end.getTime()){
+      if(isLeaveDay(cur)) days.push(iso(cur));
+      cur.setUTCDate(cur.getUTCDate()+1);
+    }
+    return days;
+  }
+  function leaveLabel(days){
+    if(!days.length) return "0 days";
+    const labels=days.map(s=>pshort(shift(s,0)));
+    return "<b>"+days.length+" day"+(days.length===1?"":"s")+"</b> ("+labels.join(", ")+")";
+  }
+
   const actInc=(x,eN)=> x.on!==false && !(eN===3 && x.drop3);
   const actCouple=eN=> a.activities.reduce((t,x)=>t+(actInc(x,eN)?(+x.cad||0):0),0);
   const mealsCouple=eN=> a.mealsDay.slice(0,eN).reduce((t,x)=>t+(+x||0),0) + (+a.checkinMeal||0);
@@ -653,6 +680,8 @@
       if(sel.exploreNights===3 && c3.exploreTotal!=null && c4.exploreTotal!=null) v+=" · <b>+"+money(c4.exploreTotal-c3.exploreTotal)+"</b> adds a 4th day";
       pts.push({v:v,val:true});
     }
+    const leaveE=leaveBetween(depD,ret), leaveJ=leaveBetween(jInP,ret);
+    pts.push("🧾 <b>Office leave</b> · explore <b>"+leaveE.length+"</b> · resort-only <b>"+leaveJ.length+"</b> (weekdays; Mon Feb 15 PTO excluded)");
     $("desc-points").innerHTML=pts.map(p=>typeof p==="string"?"<li>"+p+"</li>":'<li class="val">'+p.v+"</li>").join("");
 
     const warn=$("availWarn");
@@ -676,8 +705,10 @@
       ['Westin nights', sel.aiNights+'n', sel.joinerNights+'n'],
       ['Booking', 'Flights + land separate', sel.package?'Flight + hotel package':'Separate flight + hotel'],
       ['Airport transfer', 'Explore shuttles (in land costs)', sel.package?'Included in package':(sel.transfer?'Added below':'Usually included')],
-      ['Fly home', pretty(ret), pretty(ret)]
-    ].map(r=>'<tr><th class="when">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join("");
+      ['Fly home', pretty(ret), pretty(ret)],
+      ['Office leave', leaveLabel(leaveE), leaveLabel(leaveJ)]
+    ].map((r,i)=>'<tr'+(i===7?' class="leave"':'')+'><th class="when">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join("");
+    $("leave-note").innerHTML="Leave = weekdays from fly-out through fly-home. <b>Mon Feb 15 is already PTO for everyone</b> (Family Day) and is not counted. Weekends free.";
     $("squeeze-note").innerHTML=sel.exploreNights===3
       ? "<b>3-night explore = compressed.</b> Day 3 (hanging bridges + Arenal 1968) and Day 4 (rafting) are different locations and can't merge — the compressed route keeps the bridges/volcano day and drops the rafting + zip-line day. Change what's kept under Tours."
       : "<b>4-night explore = full route:</b> coffee &amp; chocolate → canyoning + hot springs → hanging bridges + Arenal 1968 → rafting + zip-line → La Fortuna waterfall &amp; transfer to the Westin.";
