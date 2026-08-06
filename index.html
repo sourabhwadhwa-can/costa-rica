@@ -61,6 +61,7 @@
   .toggles{display:flex;flex-wrap:wrap;gap:14px;margin-top:13px;align-items:center}
   .tg{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none}
   .tg input{width:17px;height:17px;accent-color:var(--ocean);cursor:pointer}
+  .tg.disabled{opacity:.45;cursor:not-allowed} .tg.disabled input{cursor:not-allowed}
 
   .desc{margin-top:14px;padding:13px 14px;border-radius:var(--r-sm);background:var(--sand);border:1px solid var(--line);border-left:4px solid var(--coral)}
   .desc .dtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -223,7 +224,8 @@
       </div>
       <div class="toggles">
         <label class="tg"><input type="checkbox" id="tCatamaran" checked> Sunset catamaran</label>
-        <label class="tg"><input type="checkbox" id="tTransfer"> Add resort-only transfer</label>
+        <label class="tg"><input type="checkbox" id="tPackage"> Resort-only: flight + hotel package</label>
+        <label class="tg" id="tgTransfer"><input type="checkbox" id="tTransfer"> Add resort-only transfer</label>
       </div>
       <div class="desc"><div class="dtags" id="dtags"></div><ul class="desc-points" id="desc-points"></ul></div>
       <div class="warnbox" id="availWarn" style="display:none"></div>
@@ -277,7 +279,7 @@
       <div class="card pad" style="margin-top:11px">
         <p class="small muted" style="margin:0 0 6px" id="chan-dates"></p>
         <div class="chan-grid" id="channels"></div>
-        <p class="basis" style="margin-top:10px">The <b>Quote</b> boxes take a <b>US$/room</b> figure (how Marriott/Costco/Expedia show all-inclusive rates) and compare to the modeled Marriott anchor. <b>Costco Travel</b> needs a membership login and usually <b>includes round-trip airport transfers + a Digital Costco Shop Card</b> — ideal for resort-only couples.</p>
+        <p class="basis" style="margin-top:10px">The <b>Quote</b> boxes take a <b>US$/room</b> figure (how Marriott/Costco/Expedia show all-inclusive rates) and compare to the modeled Marriott anchor — only in separate-booking mode. With <b>flight + hotel package</b> on, paste the total CAD for 2 adults into the package row or package rate table instead. <b>Costco Travel</b> needs a membership login and usually <b>includes round-trip airport transfers + a Digital Costco Shop Card</b>.</p>
         <div class="actions" style="margin-top:4px">
           <a class="btnlink" id="fl-explore" target="_blank" rel="noopener">✈️ Explore-couple flights</a>
           <a class="btnlink" id="fl-resort" target="_blank" rel="noopener">✈️ Resort-only flights</a>
@@ -293,12 +295,15 @@
         <hr class="soft">
         <p class="small muted" style="margin:0 0 6px"><b>Westin</b> — CAD/room, 2 adults, before tax (Marriott Deluxe Jr Suite all-inclusive). Blank = not available.</p>
         <div class="tbl-wrap"><table><thead><tr><th>Return</th><th class="num">3-night</th><th class="num">4-night</th></tr></thead><tbody id="westinTbl"></tbody></table></div>
+        <hr class="soft">
+        <p class="small muted" style="margin:0 0 6px"><b>Resort-only packages</b> — CAD/couple (2 adults) for flight + hotel + transfers. Used when <b>flight + hotel package</b> is on. Seeded from separate Kayak + Marriott until you paste a real Costco/air+hotel quote. Blank = n/a.</p>
+        <div class="tbl-wrap"><table><thead><tr><th>Return</th><th class="num">3-night</th><th class="num">4-night</th></tr></thead><tbody id="packageTbl"></tbody></table></div>
       </div>
     </details>
 
     <section style="margin-top:20px">
       <div class="actions"><button class="btn" id="printBtn">🖨️ Print / PDF</button><button class="btn" id="resetBtn">↺ Reset</button></div>
-      <div class="note" style="margin-top:12px"><b>How to read this.</b> Costs are per couple, two adults, CAD. The Westin rate covers all meals, drinks &amp; resort activities. Flights, explore lodging, tours, explore-day meals, transfers and any Misc lines are separate. <span class="tag est" style="vertical-align:baseline">Estimate</span> lines are planning figures — hit <b>Edit numbers</b> and drop in real quotes. Your edits are saved in this browser.</div>
+      <div class="note" style="margin-top:12px"><b>How to read this.</b> Costs are per couple, two adults, CAD. By default resort-only couples are costed as <b>separate</b> Kayak flights + Marriott Westin (+ optional transfer). Tick <b>Resort-only: flight + hotel package</b> to swap those three lines for one air+hotel package figure (transfers included). Explore couples always stay unbundled. <span class="tag est" style="vertical-align:baseline">Estimate</span> lines are planning figures — hit <b>Edit numbers</b> and drop in real quotes. Your edits are saved in this browser.</div>
       <p class="small muted" style="margin-top:12px" id="snapshot"></p>
       <div class="srcs" style="margin-top:5px"><span class="muted">Sources:</span>
         <a href="https://www.marriott.com/en-us/hotels/lirwi-the-westin-reserva-conchal-an-all-inclusive-golf-resort-and-spa/overview/" target="_blank" rel="noopener">Marriott</a>
@@ -314,7 +319,7 @@
   <div class="tab-panel" data-panel="compare" hidden>
     <section class="card pad">
       <div class="sec-head"><h2>Compare every scenario</h2><span class="sub">Filter &amp; sort — read-only, won't change your Planner settings.</span></div>
-      <div class="note" style="margin:0 0 12px"><b>Trade-off:</b> <b>Feb 21</b> = cheapest Westin but priciest flights (Family-Day long weekend); mid-week returns flip that. <span class="vb cheap">cheapest</span> = lowest explore-couple cost · <span class="vb value">value</span> = best deal at its trip length. Resort-only couples are costed at <b id="cmp-jn"></b> Westin nights (set in the Planner). Includes your Misc lines.</div>
+      <div class="note" style="margin:0 0 12px"><b>Trade-off:</b> <b>Feb 21</b> = cheapest Westin but priciest flights (Family-Day long weekend); mid-week returns flip that. <span class="vb cheap">cheapest</span> = lowest explore-couple cost · <span class="vb value">value</span> = best deal at its trip length. Resort-only couples are costed at <b id="cmp-jn"></b> Westin nights (set in the Planner). Includes your Misc lines. <span id="cmp-pkg-note"></span></div>
       <div class="cmp-filters">
         <label class="fld">Return date<select id="f-date"><option value="all">All dates</option><option value="2027-02-15">Feb 15</option><option value="2027-02-16">Feb 16</option><option value="2027-02-17">Feb 17</option><option value="2027-02-21">Feb 21</option></select></label>
         <label class="fld">Explore length<select id="f-eN"><option value="all">All</option><option value="3">3 nights</option><option value="4">4 nights</option></select></label>
@@ -386,12 +391,21 @@
       {name:"Rental car (explore leg)",scope:"explore",cad:0}
     ],
     westin:{"2027-02-15":{3:null,4:3616},"2027-02-16":{3:2589,4:3616},"2027-02-17":{3:2589,4:3452},"2027-02-21":{3:2178,4:2904}},
-    flights:{"2027-02-15":{6:630,7:660,8:736,joiner:652},"2027-02-16":{6:630,7:630,8:630,joiner:737},"2027-02-17":{6:674,7:652,8:652,joiner:964},"2027-02-21":{6:1123,7:1074,8:1254,joiner:942}}
+    flights:{"2027-02-15":{6:630,7:660,8:736,joiner:652},"2027-02-16":{6:630,7:630,8:630,joiner:737},"2027-02-17":{6:674,7:652,8:652,joiner:964},"2027-02-21":{6:1123,7:1074,8:1254,joiner:942}},
+    packages:{} // seeded below from flight + Westin (tax-incl.) so package toggle starts near unbundled totals
   };
-  const SEL_DEF={endDate:"2027-02-21",exploreNights:4,aiNights:4,joinerNights:4,catamaran:true,transfer:false,edit:false,expTransport:false,expMeals:false,expTours:false,expMisc:false,tab:"plan"};
+  // Seed resort-only air+hotel package CAD/couple from current separate flight + Marriott math
+  (()=>{ const fx=DEFAULTS.fx, taxM=1+DEFAULTS.tax/100;
+    Object.keys(DEFAULTS.westin).forEach(d=>{ DEFAULTS.packages[d]={};
+      [3,4].forEach(n=>{ const w=DEFAULTS.westin[d][n];
+        DEFAULTS.packages[d][n]=w==null?null:Math.round((DEFAULTS.flights[d].joiner||0)*2 + w*taxM*fx);
+      });
+    });
+  })();
+  const SEL_DEF={endDate:"2027-02-21",exploreNights:4,aiNights:4,joinerNights:4,catamaran:true,package:false,transfer:false,edit:false,expTransport:false,expMeals:false,expTours:false,expMisc:false,tab:"plan"};
   const CMP_DEF={date:"all",eN:"4",aiN:"4",jN:4,availOnly:false,sortKey:"group",sortDir:"asc"};
   const DATES=["2027-02-15","2027-02-16","2027-02-17","2027-02-21"];
-  const VER=10;   // bump when the cost data shape/defaults change; stale saved cost data is then ignored (prevents blank rows)
+  const VER=11;   // bump when the cost data shape/defaults change; stale saved cost data is then ignored (prevents blank rows)
 
   let a={}, sel={}, cmp={}, itin={}, openDetails=new Set();
   function resetState(){ a=JSON.parse(JSON.stringify(DEFAULTS)); sel=JSON.parse(JSON.stringify(SEL_DEF)); cmp=JSON.parse(JSON.stringify(CMP_DEF)); itin={endDate:sel.endDate,exploreNights:sel.exploreNights,aiNights:sel.aiNights,joinerNights:sel.joinerNights,catamaran:true}; }
@@ -402,7 +416,7 @@
     if(!raw){ try{ raw=JSON.parse(localStorage.getItem("crtp8")||"null"); }catch(e){} }
     if(raw){
       // Only restore saved COST data (a) when it matches the current version — otherwise old data (e.g. missing per-activity costs) could blank out rows.
-      if(raw.ver===VER && raw.a){ a=deepMerge(a,raw.a); if(raw.a.misc)a.misc=raw.a.misc; if(raw.a.activities)a.activities=raw.a.activities; if(raw.a.mealsDay)a.mealsDay=raw.a.mealsDay; }
+      if(raw.ver===VER && raw.a){ a=deepMerge(a,raw.a); if(raw.a.misc)a.misc=raw.a.misc; if(raw.a.activities)a.activities=raw.a.activities; if(raw.a.mealsDay)a.mealsDay=raw.a.mealsDay; if(raw.a.packages)a.packages=deepMerge(JSON.parse(JSON.stringify(DEFAULTS.packages)),raw.a.packages); }
       if(raw.sel) sel=Object.assign(sel,raw.sel); if(raw.cmp) cmp=Object.assign(cmp,raw.cmp); if(raw.itin) itin=Object.assign(itin,raw.itin);
     }
   }
@@ -429,25 +443,36 @@
 
   function compute(s){
     const fx=a.fx, taxM=1+a.tax/100, eN=s.exploreNights, aiN=s.aiNights, jN=s.joinerNights, total=eN+aiN;
-    const wE=a.westin[s.endDate][aiN], wJ=a.westin[s.endDate][jN], availE=wE!=null, availJ=wJ!=null;
-    const flightE=(a.flights[s.endDate][total]||0)*2, flightJ=(a.flights[s.endDate].joiner||0)*2;
+    const usePkg=!!s.package;
+    const wE=a.westin[s.endDate][aiN], wJ=a.westin[s.endDate][jN];
+    const pkgRaw=a.packages?.[s.endDate]?.[jN];
+    const pkgJ=pkgRaw==null||pkgRaw===""?null:+pkgRaw;
+    const availE=wE!=null;
+    const availJLand=wJ!=null;
+    const availJ=usePkg?(pkgJ!=null):availJLand;
+    const flightE=(a.flights[s.endDate][total]||0)*2, flightJUnbundled=(a.flights[s.endDate].joiner||0)*2;
+    const flightJ=usePkg?0:flightJUnbundled;
     const transportE=(+a.transportLIR||0)+(+a.transportWestin||0);
     const lodgingE=(+a.lodgingCoupleNight||0)*eN;
     const mealsE=mealsCouple(eN), actE=actCouple(eN);
-    const wEcad=availE?wE*taxM*fx:null, wJcad=availJ?wJ*taxM*fx:null;
-    const cataE=s.catamaran?(+a.catamaran||0):0, cataJ=cataE, transferJ=s.transfer?(+a.transferJ||0):0;
+    const wEcad=availE?wE*taxM*fx:null, wJcadLand=availJLand?wJ*taxM*fx:null;
+    const wJcad=usePkg?null:wJcadLand;
+    const cataE=s.catamaran?(+a.catamaran||0):0, cataJ=cataE;
+    const transferJ=(!usePkg && s.transfer)?(+a.transferJ||0):0;
     const miscE=miscSum("explore"), miscJ=miscSum("resort");
     const exploreTotal=availE?flightE+transportE+lodgingE+mealsE+actE+wEcad+cataE+miscE:null;
-    const resortTotal=availJ?flightJ+wJcad+transferJ+cataJ+miscJ:null;
+    const resortTotal=usePkg
+      ?(availJ?pkgJ+cataJ+miscJ:null)
+      :(availJ?flightJUnbundled+wJcadLand+transferJ+cataJ+miscJ:null);
     const groupTotal=(exploreTotal!=null&&resortTotal!=null)?exploreTotal*2+resortTotal*2:null;
-    return {eN,aiN,jN,total,availE,availJ,flightE,flightJ,transportE,lodgingE,mealsE,actE,wEcad,wJcad,cataE,cataJ,transferJ,miscE,miscJ,exploreTotal,resortTotal,groupTotal,
+    return {eN,aiN,jN,total,availE,availJ,availJLand,usePkg,pkgJ,flightE,flightJ,flightJUnbundled,transportE,lodgingE,mealsE,actE,wEcad,wJcad,wJcadLand,cataE,cataJ,transferJ,miscE,miscJ,exploreTotal,resortTotal,groupTotal,
       fpaE:a.flights[s.endDate][total]||0, fpaJ:a.flights[s.endDate].joiner||0};
   }
   function allScenarios(jN){
     jN = jN || sel.joinerNights;
     const rows=[];
     DATES.forEach(d=>[4,3].forEach(eN=>[3,4].forEach(aiN=>{
-      rows.push({s:{endDate:d,exploreNights:eN,aiNights:aiN,joinerNights:jN,catamaran:sel.catamaran,transfer:sel.transfer}});
+      rows.push({s:{endDate:d,exploreNights:eN,aiNights:aiN,joinerNights:jN,catamaran:sel.catamaran,transfer:sel.transfer,package:sel.package}});
     })));
     rows.forEach(r=>r.c=compute(r.s));
     const avail=rows.filter(r=>r.c.exploreTotal!=null); let cheap=Infinity; avail.forEach(r=>cheap=Math.min(cheap,r.c.exploreTotal));
@@ -458,6 +483,7 @@
     const t=[]; const isCheap=c.exploreTotal!=null&&Math.abs(c.exploreTotal-set.cheap)<1;
     const eff=set.rows.find(r=>r.s.endDate===s.endDate&&r.s.exploreNights===s.exploreNights&&r.s.aiNights===s.aiNights)?.eff;
     if(isCheap) t.push({c:"cheap",x:"💚 Lowest cost"}); else if(eff) t.push({c:"value",x:"⭐ Best value"});
+    if(s.package) t.push({c:"info",x:"Resort package (air+hotel)"});
     if(s.endDate==="2027-02-21"){ t.push({c:"cheap",x:"Cheapest Westin"}); t.push({c:"warn",x:"Priciest flights"}); } else t.push({c:"info",x:"Cheaper flights"});
     if(s.aiNights>=4) t.push({c:"resort",x:"🏖️ Max resort time"});
     if(s.exploreNights===3) t.push({c:"info",x:"Compressed explore"});
@@ -465,7 +491,9 @@
   }
   function syncControls(){
     $("endDate").value=sel.endDate; $("exploreNights").value=sel.exploreNights; $("aiNights").value=sel.aiNights; $("joinerNights").value=sel.joinerNights;
-    $("tCatamaran").checked=sel.catamaran; $("tTransfer").checked=sel.transfer;
+    $("tCatamaran").checked=sel.catamaran; $("tPackage").checked=!!sel.package;
+    $("tTransfer").checked=sel.transfer; $("tTransfer").disabled=!!sel.package;
+    $("tgTransfer").classList.toggle("disabled",!!sel.package);
     document.body.classList.toggle("edit",sel.edit); $("editBtn").classList.toggle("on",sel.edit); $("editBtn").textContent=sel.edit?"✓ Editing — done":"✏️ Edit numbers";
     $("a-fx").value=a.fx; $("a-tax").value=a.tax;
     $("f-date").value=cmp.date; $("f-eN").value=cmp.eN; $("f-aiN").value=cmp.aiN; $("f-jN").value=cmp.jN; $("f-avail").checked=cmp.availOnly;
@@ -484,7 +512,9 @@
     const pts=[];
     pts.push("✈️ <b>Home "+pretty(ret)+"</b> · fly out "+pretty(depD));
     pts.push("🌋 <b>Explore couples</b> · "+sel.exploreNights+"-night La Fortuna → Westin "+pretty(eInP)+" ("+sel.aiNights+"n)");
-    pts.push("🏖️ <b>Resort-only</b> · fly in "+pretty(jInP)+" · "+sel.joinerNights+" Westin nights");
+    pts.push(sel.package
+      ? "🏖️ <b>Resort-only</b> · flight + hotel package · fly in "+pretty(jInP)+" · "+sel.joinerNights+" Westin nights (transfers incl.)"
+      : "🏖️ <b>Resort-only</b> · separate flights + Westin · fly in "+pretty(jInP)+" · "+sel.joinerNights+" Westin nights");
     if(landE!=null){
       let v="💰 Adventure leg ≈ <b>"+money(landE)+"</b>/couple beyond flights + resort";
       if(sel.exploreNights===3 && c3.exploreTotal!=null && c4.exploreTotal!=null) v+=" · <b>+"+money(c4.exploreTotal-c3.exploreTotal)+"</b> adds a 4th day";
@@ -494,7 +524,9 @@
 
     const warn=$("availWarn");
     if(!c.availE){ warn.style.display="block"; warn.textContent="⚠ No "+sel.aiNights+"-night Westin rate for a "+pshort(ret)+" checkout — explore-couple figures are hidden. Try 4 nights, another date, or add a rate in the rate tables."; }
-    else if(!c.availJ){ warn.style.display="block"; warn.textContent="⚠ No "+sel.joinerNights+"-night resort-only rate for this date."; }
+    else if(!c.availJ){ warn.style.display="block"; warn.textContent=sel.package
+      ?"⚠ No "+sel.joinerNights+"-night resort package for this date — enter a CAD/couple figure in the package rate table or Edit numbers."
+      :"⚠ No "+sel.joinerNights+"-night resort-only rate for this date."; }
     else warn.style.display="none";
 
     $("s-explore").textContent=money(c.exploreTotal); $("s-resort").textContent=money(c.resortTotal); $("s-group").textContent=money(c.groupTotal);
@@ -505,12 +537,12 @@
     const eDep=shift(sel.endDate,-c.total),eIn=shift(sel.endDate,-sel.aiNights),jIn=shift(sel.endDate,-sel.joinerNights);
     $("timing-sub").textContent="Everyone flies home "+pretty(ret)+" (LIR after 3 p.m.)";
     $("timing-explore").innerHTML=trow("Fly YYZ → LIR",pretty(eDep)+" a.m.")+trow("Explore leg",pshort(eDep)+" → "+pshort(eIn)+" · "+sel.exploreNights+"n")+trow("Westin check-in",pretty(eIn))+trow("Westin nights",sel.aiNights)+trow("Fly LIR → YYZ",pretty(ret));
-    $("timing-resort").innerHTML=trow("Fly YYZ → LIR",pretty(jIn)+" a.m.")+trow("Straight to Westin",pretty(jIn))+trow("Westin nights",sel.joinerNights)+trow("Airport transfer",sel.transfer?"added":"usually included")+trow("Fly LIR → YYZ",pretty(ret));
+    $("timing-resort").innerHTML=trow("Fly YYZ → LIR",pretty(jIn)+" a.m.")+trow("Straight to Westin",pretty(jIn))+trow("Westin nights",sel.joinerNights)+trow("Booking",sel.package?"flight + hotel package":"separate flight + hotel")+trow("Airport transfer",sel.package?"included in package":(sel.transfer?"added":"usually included"))+trow("Fly LIR → YYZ",pretty(ret));
     $("squeeze-note").innerHTML=sel.exploreNights===3
       ? "<b>3-night explore = compressed.</b> Day 3 (hanging bridges + Arenal 1968) and Day 4 (rafting) are different locations and can't merge — the compressed route keeps the bridges/volcano day and drops the rafting + zip-line day. Change what's kept under Tours."
       : "<b>4-night explore = full route:</b> coffee &amp; chocolate → canyoning + hot springs → hanging bridges + Arenal 1968 → rafting + zip-line → La Fortuna waterfall &amp; transfer to the Westin.";
 
-    renderBreakdown(c); renderAreas(c); renderChannels(c); renderFlightLinks(c); renderFlightTbl(); renderWestinTbl();
+    renderBreakdown(c); renderAreas(c); renderChannels(c); renderFlightLinks(c); renderFlightTbl(); renderWestinTbl(); renderPackageTbl();
     renderCompare(); renderItinInto("plan-itin", sel); renderItinTab();
     saveState();
   }
@@ -542,11 +574,14 @@
       return '<tr class="subrow"><th>↳ '+label+'</th><td class="num">'+exCell+'</td><td class="num">—</td><td class="col-basis basis">'+(basis||"")+'</td><td class="col-book">'+(bookHtml||"")+'</td></tr>';
     }
     let h="";
-    // Flights
+    // Flights — resort column blank when package mode (flights included in package row)
     h+=mainRow("flights",'Flights (round trip) <span class="tag ver">Kayak</span>',
       edCell(money(c.flightE), cadInput('data-fl="exp"',c.flightE,'CAD/couple')),
-      edCell(money(c.flightJ), cadInput('data-fl="joi"',c.flightJ,'CAD/couple')),
-      'Explore couples fly the full '+total+'-night trip; resort-only fly the shorter Westin window. Morning YYZ out, LIR after 3 p.m.', bk("Kayak",kayakE));
+      sel.package?'<span class="muted">in package</span>':edCell(money(c.flightJUnbundled), cadInput('data-fl="joi"',c.flightJUnbundled,'CAD/couple')),
+      sel.package
+        ?'Explore couples fly the full '+total+'-night trip. Resort-only flights are inside the air+hotel package below.'
+        :'Explore couples fly the full '+total+'-night trip; resort-only fly the shorter Westin window. Morning YYZ out, LIR after 3 p.m.',
+      bk("Kayak",kayakE));
     // Transport (expandable → two legs)
     h+=parentRow("transport","Explore transport",c.transportE,"Shared shuttles, per couple. Tap to itemise.");
     if(showTr){
@@ -576,20 +611,31 @@
     });}
     const landE=c.availE?c.transportE+c.lodgingE+c.mealsE+c.actE:null;
     h+='<tr class="subtot advsub"><th>Explore-leg subtotal <span class="advlbl">· the whole La Fortuna adventure</span></th><td class="num">'+(landE==null?'—':money(landE))+'</td><td class="num">—</td><td class="col-basis basis">All the extra an explore couple spends beyond flights &amp; the resort — tours, lodging, meals &amp; transfers. A little more buys a lot more experience.</td><td class="col-book"></td></tr>';
-    // Westin
+    // Westin — resort column blank when package mode
     h+=mainRow("westin",'Westin all-inclusive <span class="tag ver">Marriott</span>',
       edCell(money(c.wEcad), c.availE?cadInput('data-wcad="exp"',c.wEcad,'CAD/couple incl. tax'):'n/a'),
-      edCell(money(c.wJcad), c.availJ?cadInput('data-wcad="joi"',c.wJcad,'CAD/couple incl. tax'):'n/a'),
-      'Explore '+aiN+'n · resort-only '+jN+'n. Per room / 2 adults, includes '+a.tax+'% tax.', bk("Compare below","#"));
+      sel.package?'<span class="muted">in package</span>':edCell(money(c.wJcad), c.availJLand?cadInput('data-wcad="joi"',c.wJcadLand,'CAD/couple incl. tax'):'n/a'),
+      sel.package
+        ?'Explore couples: '+aiN+'n Marriott land rate (incl. '+a.tax+'% tax). Resort-only hotel is inside the package below.'
+        :'Explore '+aiN+'n · resort-only '+jN+'n. Per room / 2 adults, includes '+a.tax+'% tax.',
+      bk("Compare below","#"));
+    // Flight + hotel package (resort-only) — only when toggle on
+    if(sel.package){
+      h+=mainRow("package",'Flight + hotel package <span class="tag est">Est</span>','—',
+        edCell(c.pkgJ!=null?money(c.pkgJ):'n/a', c.pkgJ!=null?cadInput('data-pkg="1"',c.pkgJ,'CAD/couple'):cadInput('data-pkg="1"',0,'CAD/couple')),
+        jN+'-night air+hotel for 2 adults (CAD/couple). Replaces separate joiner flights, Westin, and LIR⇄Westin transfers. Seeded from Kayak+Marriott — paste a real Costco/package quote.',
+        bk("Costco","https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020"));
+    }
     // Catamaran
     h+=mainRow("catamaran",'Sunset catamaran <span class="tag opt">Opt</span>',
       edCell(c.cataE?money(c.cataE):'—', cadInput('data-cad="catamaran"',c.cataE||a.catamaran,'CAD/couple')),
       c.cataJ?money(c.cataJ):'—', 'Day-7 resort activity, per couple. Untick "Sunset catamaran" above to remove.', bk("Book",viator("Guanacaste sunset catamaran Playa Conchal")));
-    // Transfer
-    h+=mainRow("transfer",'Resort-only airport transfer <span class="tag opt">Opt</span>','—',
-      edCell(c.transferJ?money(c.transferJ):'—', cadInput('data-cad="transfer"',c.transferJ||a.transferJ,'CAD/couple')),
-      sel.transfer?"LIR ⇄ Westin shuttle, per couple round trip.":"Usually included with Costco / all-inclusive-only bookings. Tick \"Add resort-only transfer\" above.", bk("Costco","https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020"));
-    // Misc (expandable, editable — like Meals/Tours)
+    // Transfer — hidden when package (included)
+    if(!sel.package){
+      h+=mainRow("transfer",'Resort-only airport transfer <span class="tag opt">Opt</span>','—',
+        edCell(c.transferJ?money(c.transferJ):'—', cadInput('data-cad="transfer"',c.transferJ||a.transferJ,'CAD/couple')),
+        sel.transfer?"LIR ⇄ Westin shuttle, per couple round trip.":"Usually included with Costco / all-inclusive-only bookings. Tick \"Add resort-only transfer\" above.", bk("Costco","https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020"));
+    }
     h+=parentRow("misc",'Misc &amp; extras',c.miscE,"Add anything we missed · scope sets who pays · tap to itemise &amp; add",'<span class="tag opt">Custom</span>',c.miscJ);
     if(showMisc){
       const scopeLabel={all:"all couples",explore:"explore only",resort:"resort-only"};
@@ -624,6 +670,7 @@
     tb.querySelectorAll('[data-acton]').forEach(el=>el.onchange=()=>{ a.activities[+el.dataset.acton].on=el.checked; render(); });
     tb.querySelectorAll('[data-cad]').forEach(el=>el.onchange=()=>{ const v=+el.value||0; if(el.dataset.cad==="catamaran")a.catamaran=v; else a.transferJ=v; render(); });
     tb.querySelectorAll('[data-wcad]').forEach(el=>el.onchange=()=>{ const v=(+el.value||0)/(taxM*fx); if(el.dataset.wcad==="exp")a.westin[d][aiN]=v; else a.westin[d][jN]=v; render(); });
+    tb.querySelectorAll('[data-pkg]').forEach(el=>el.onchange=()=>{ const raw=el.value.trim(); a.packages[d][jN]=raw===""?null:+el.value||0; render(); });
     tb.querySelectorAll("[data-mn]").forEach(el=>el.onchange=()=>{ a.misc[+el.dataset.mn].name=el.value; render(); });
     tb.querySelectorAll("[data-ms]").forEach(el=>el.onchange=()=>{ a.misc[+el.dataset.ms].scope=el.value; render(); });
     tb.querySelectorAll("[data-mc]").forEach(el=>el.onchange=()=>{ a.misc[+el.dataset.mc].cad=+el.value||0; render(); });
@@ -647,10 +694,10 @@
   function renderChannels(c){
     const ret=shift(sel.endDate,0),inJ=shift(sel.endDate,-sel.joinerNights),inE=shift(sel.endDate,-sel.aiNights);
     $("chan-dates").innerHTML="Auto-filled for the <b>resort-only</b> stay <b>"+pretty(inJ)+" → "+pretty(ret)+"</b> ("+sel.joinerNights+"n). Explore couples check in "+pretty(inE)+" ("+sel.aiNights+"n).";
-    const anchor=c.wJcad;
+    const anchor=sel.package?c.pkgJ:c.wJcadLand;
     const chans=[
-      {name:"Marriott (direct)",head:true,incl:"Deluxe Jr Suite all-inclusive. Bonvoy points + elite perks. Modeled anchor price.",url:"https://www.marriott.com/reservation/availabilitySearch.mi?propertyCode=LIRWI&fromDate="+usDate(inJ)+"&toDate="+usDate(ret)+"&numberOfAdults=2&numberOfRooms=1",cta:"Check Marriott"},
-      {name:"Costco Travel",rec:true,incl:"Land-only package. Usually includes round-trip airport transfers + a Digital Costco Shop Card (~8–10% back). Best for resort-only couples. Login required.",url:"https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020",cta:"Open Costco"},
+      {name:"Marriott (direct)",head:true,incl:sel.package?"Land-only hotel rates (for comparison). Package mode uses air+hotel quotes below.":"Deluxe Jr Suite all-inclusive. Bonvoy points + elite perks. Modeled anchor price.",url:"https://www.marriott.com/reservation/availabilitySearch.mi?propertyCode=LIRWI&fromDate="+usDate(inJ)+"&toDate="+usDate(ret)+"&numberOfAdults=2&numberOfRooms=1",cta:"Check Marriott"},
+      {name:"Costco Travel",rec:true,incl:sel.package?"Air + hotel packages often include round-trip airport transfers + a Digital Costco Shop Card (~8–10% back). Enter the total CAD for 2 adults in the package row / rate table. Login required.":"Land-only package. Usually includes round-trip airport transfers + a Digital Costco Shop Card (~8–10% back). Best for resort-only couples. Login required.",url:"https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020",cta:"Open Costco"},
       {name:"Expedia",incl:"Hotel-only. One Key credits / member prices. May differ a few % from Marriott.",url:"https://www.expedia.com/Cabo-Velas-Hotels-The-Westin-Reserva-Conchal.h4151182.Hotel-Information?chkin="+iso(inJ)+"&chkout="+iso(ret)+"&rm0=a2",cta:"Check Expedia"},
       {name:"Hotels.com",incl:"Hotel-only. Collect nights toward a reward. Rate parity common.",url:"https://www.hotels.com/ho377333/?chkin="+iso(inJ)+"&chkout="+iso(ret)+"&rm0=a2",cta:"Check Hotels.com"},
       {name:"Booking.com",incl:"Hotel-only. Free-cancel rates + Genius discounts.",url:"https://www.booking.com/searchresults.html?ss=The+Westin+Reserva+Conchal&checkin="+iso(inJ)+"&checkout="+iso(ret)+"&group_adults=2&no_rooms=1",cta:"Check Booking"}
@@ -658,9 +705,9 @@
     const box=$("channels"); box.innerHTML="";
     chans.forEach((ch,i)=>{
       const el=document.createElement("div"); el.className="chan"+(ch.head?" head":"")+(ch.rec?" rec":"");
-      const anchTxt=ch.head&&anchor!=null?'<span class="delta" style="color:var(--ok)">'+money(anchor)+' CAD</span>':(ch.rec?'<span class="badge-rec">BEST FOR TRANSFERS</span>':'');
+      const anchTxt=ch.head&&anchor!=null?'<span class="delta" style="color:var(--ok)">'+money(anchor)+' CAD</span>':(ch.rec?'<span class="badge-rec">'+(sel.package?"BEST FOR AIR+HOTEL":"BEST FOR TRANSFERS")+'</span>':'');
       el.innerHTML='<h4>'+ch.name+' '+anchTxt+'</h4><div class="incl">'+ch.incl+'</div>'+
-        (ch.head?'':'<div class="quote">Quote US$/room <input type="number" data-ch="'+i+'" placeholder="'+(anchor!=null?Math.round(anchor/a.fx/(1+a.tax/100)):"")+'"> <span class="delta" data-delta="'+i+'"></span></div>')+
+        (ch.head||sel.package?'':'<div class="quote">Quote US$/room <input type="number" data-ch="'+i+'" placeholder="'+(anchor!=null?Math.round(anchor/a.fx/(1+a.tax/100)):"")+'"> <span class="delta" data-delta="'+i+'"></span></div>')+
         '<a class="btnlink'+(ch.head?'':' ghost')+'" href="'+ch.url+'" target="_blank" rel="noopener">'+ch.cta+' →</a>';
       box.appendChild(el);
     });
@@ -692,9 +739,22 @@
       return '<td class="num">'+edCell(cad==null?'n/a':money(cad),'<input type="number" data-wd="'+d+'" data-wnn="'+n+'" value="'+(cad==null?"":Math.round(cad))+'" placeholder="n/a">')+'</td>'; }
     tb.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{ const raw=inp.value.trim(); a.westin[inp.dataset.wd][+inp.dataset.wnn]=raw===""?null:parseFloat(raw)/fx; render(); });
   }
+  function renderPackageTbl(){
+    const tb=$("packageTbl"); if(!tb) return; tb.innerHTML="";
+    DATES.forEach(d=>{ const tr=document.createElement("tr");
+      tr.innerHTML='<th style="font-weight:600">'+pretty(shift(d,0))+(d===sel.endDate?' <span class="pill">now</span>':'')+'</th>'+pcell(d,3)+pcell(d,4);
+      tb.appendChild(tr); });
+    function pcell(d,n){ const v=a.packages?.[d]?.[n];
+      return '<td class="num">'+edCell(v==null?'n/a':money(v),'<input type="number" data-pd="'+d+'" data-pn="'+n+'" value="'+(v==null?"":Math.round(v))+'" placeholder="n/a">')+'</td>'; }
+    tb.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{ const raw=inp.value.trim();
+      if(!a.packages[inp.dataset.pd]) a.packages[inp.dataset.pd]={};
+      a.packages[inp.dataset.pd][+inp.dataset.pn]=raw===""?null:+raw||0; render(); });
+  }
 
   function renderCompare(){
     $("cmp-jn").textContent=cmp.jN;
+    const pkgNote=$("cmp-pkg-note");
+    if(pkgNote) pkgNote.innerHTML=sel.package?' <b>Package mode on:</b> resort-only column uses air+hotel package totals (not separate flights + Marriott).':'';
     const {rows,cheap}=allScenarios(cmp.jN);
     let fr=rows.filter(r=>{
       if(cmp.date!=="all"&&r.s.endDate!==cmp.date) return false;
@@ -763,9 +823,9 @@
     return cards;
   }
   function renderItinTab(){
-    const s={endDate:itin.endDate,exploreNights:itin.exploreNights,aiNights:itin.aiNights,joinerNights:itin.joinerNights,catamaran:itin.catamaran};
-    const c=compute(s), total=s.exploreNights+s.aiNights, eDep=shift(s.endDate,-total), ret=shift(s.endDate,0), avail=a.westin[s.endDate][s.aiNights]!=null;
-    const summary='<div class="note" style="margin-bottom:14px"><b>'+pretty(eDep)+' → '+pretty(ret)+'</b> · '+s.exploreNights+'-night explore + '+s.aiNights+'-night Westin (explore) · '+s.joinerNights+'-night Westin (resort-only). '+(avail?'≈ <b>'+money(c.exploreTotal)+'</b> per explore couple, <b>'+money(c.resortTotal)+'</b> per resort-only couple — full costs in the Planner tab.':'<span style="color:var(--warn)">No '+s.aiNights+'-night Westin rate for this checkout — try another date or night count.</span>')+'</div>';
+    const s={endDate:itin.endDate,exploreNights:itin.exploreNights,aiNights:itin.aiNights,joinerNights:itin.joinerNights,catamaran:itin.catamaran,package:sel.package,transfer:sel.transfer};
+    const c=compute(s), total=s.exploreNights+s.aiNights, eDep=shift(s.endDate,-total), ret=shift(s.endDate,0), avail=c.availE;
+    const summary='<div class="note" style="margin-bottom:14px"><b>'+pretty(eDep)+' → '+pretty(ret)+'</b> · '+s.exploreNights+'-night explore + '+s.aiNights+'-night Westin (explore) · '+s.joinerNights+'-night Westin (resort-only)'+(sel.package?' · <b>package pricing</b>':'')+'. '+(avail?'≈ <b>'+money(c.exploreTotal)+'</b> per explore couple, <b>'+money(c.resortTotal)+'</b> per resort-only couple — full costs in the Planner tab.':'<span style="color:var(--warn)">No '+s.aiNights+'-night Westin rate for this checkout — try another date or night count.</span>')+'</div>';
     const cards=buildDetailedItinerary(s).map(x=>'<div class="fitin-day"><h4>Day '+x.dn+' · '+pretty(x.dt)+' <span class="loc">'+x.loc+'</span></h4><ul>'+x.items.map(i=>'<li>'+i+'</li>').join("")+'</ul><div class="meals">🍽 '+x.meals+'</div></div>').join("");
     $("itin-full").innerHTML=summary+cards;
   }
@@ -776,7 +836,8 @@
     $("aiNights").onchange=e=>{ sel.aiNights=+e.target.value; render(); };
     $("joinerNights").onchange=e=>{ sel.joinerNights=+e.target.value; render(); };
     $("tCatamaran").onchange=e=>{ sel.catamaran=e.target.checked; render(); };
-    $("tTransfer").onchange=e=>{ sel.transfer=e.target.checked; render(); };
+    $("tPackage").onchange=e=>{ sel.package=e.target.checked; if(sel.package) sel.transfer=false; syncControls(); render(); };
+    $("tTransfer").onchange=e=>{ if(sel.package){ e.target.checked=false; return; } sel.transfer=e.target.checked; render(); };
     $("editBtn").onclick=()=>{ sel.edit=!sel.edit; if(sel.edit){sel.expTransport=true;sel.expMeals=true;sel.expTours=true;sel.expMisc=true;} syncControls(); render(); };
     $("a-fx").onchange=e=>{ a.fx=parseFloat(e.target.value)||1; render(); };
     $("a-tax").onchange=e=>{ a.tax=parseFloat(e.target.value)||0; render(); };
@@ -793,7 +854,7 @@
     $("i-jN").onchange=e=>{ itin.joinerNights=+e.target.value; renderItinTab(); saveState(); };
     $("printBtn").onclick=()=>window.print();
     $("resetBtn").onclick=()=>{ resetState(); openDetails.clear(); try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} try{localStorage.removeItem("crtp8");}catch(e){} syncControls(); render(); toast("Reset to defaults"); };
-    $("snapshot").innerHTML="Pricing snapshot Aug 2026. Westin = Marriott Deluxe Jr Suite all-inclusive (verified Feb 17–21; other dates prior Marriott checks). Flights spot-checked on Kayak (nonstop YYZ⇄LIR ≈ CA$1,040 RT). Tours / meals / lodging / transport are editable CAD planning estimates — confirm live before booking.";
+    $("snapshot").innerHTML="Pricing snapshot Aug 2026. Westin = Marriott Deluxe Jr Suite all-inclusive (verified Feb 17–21; other dates prior Marriott checks). Flights spot-checked on Kayak (nonstop YYZ⇄LIR ≈ CA$1,040 RT). Resort packages seeded from separate flight + Westin until you paste a live Costco/air+hotel quote. Tours / meals / lodging / transport are editable CAD planning estimates — confirm live before booking.";
   }
   let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2000); }
 
