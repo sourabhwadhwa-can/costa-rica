@@ -464,18 +464,11 @@
       {name:"Rental car (explore leg)",scope:"explore",cad:0}
     ],
     westin:{
-      "2027-02-10":{3:null,4:null},"2027-02-11":{3:null,4:null},"2027-02-12":{3:null,4:null},
-      "2027-02-13":{3:null,4:null},"2027-02-14":{3:null,4:null},
       "2027-02-15":{3:null,4:3616},"2027-02-16":{3:2589,4:3616},"2027-02-17":{3:2589,4:3452},
       "2027-02-18":{3:null,4:null},"2027-02-21":{3:2178,4:2904}
     },
-    // CAD / adult RT. Feb 15–17 & 21 = Google Flights snapshot Aug 2026. Feb 10–14 & 18 = provisional (copied from midweek Feb 16) until live Kayak paste.
+    // CAD / adult RT. Feb 15–17 & 21 = Google Flights snapshot Aug 2026. Feb 18 = provisional (midweek Feb 16) until live Kayak paste.
     flights:{
-      "2027-02-10":{6:630,7:630,8:630,joiner:737},
-      "2027-02-11":{6:630,7:630,8:630,joiner:737},
-      "2027-02-12":{6:630,7:630,8:630,joiner:737},
-      "2027-02-13":{6:650,7:650,8:680,joiner:780},
-      "2027-02-14":{6:680,7:700,8:720,joiner:820},
       "2027-02-15":{6:630,7:660,8:736,joiner:652},
       "2027-02-16":{6:630,7:630,8:630,joiner:737},
       "2027-02-17":{6:674,7:652,8:652,joiner:964},
@@ -498,9 +491,9 @@
   })();
   const SEL_DEF={endDate:"2027-02-21",exploreNights:4,aiNights:4,joinerNights:4,catamaran:true,package:false,transfer:false,edit:false,expTransport:false,expMeals:false,expTours:false,expMisc:false,tab:"plan"};
   const CMP_DEF={date:"all",eN:"4",aiN:"4",jN:4,availOnly:false,sortKey:"group",sortDir:"asc"};
-  const DATES=["2027-02-10","2027-02-11","2027-02-12","2027-02-13","2027-02-14","2027-02-15","2027-02-16","2027-02-17","2027-02-18","2027-02-21"];
+  const DATES=["2027-02-15","2027-02-16","2027-02-17","2027-02-18","2027-02-21"];
   const FLIGHT_VERIFIED=new Set(["2027-02-15","2027-02-16","2027-02-17","2027-02-21"]);
-  const VER=14;   // bump when the cost data shape/defaults change; stale saved cost data is then ignored (prevents blank rows)
+  const VER=15;   // bump when the cost data shape/defaults change; stale saved cost data is then ignored (prevents blank rows)
 
   let a={}, sel={}, cmp={}, itin={}, openDetails=new Set();
   function resetState(){ a=JSON.parse(JSON.stringify(DEFAULTS)); sel=JSON.parse(JSON.stringify(SEL_DEF)); cmp=JSON.parse(JSON.stringify(CMP_DEF)); itin={endDate:sel.endDate,exploreNights:sel.exploreNights,aiNights:sel.aiNights,joinerNights:sel.joinerNights,catamaran:true}; }
@@ -902,7 +895,7 @@
         '<td class="num">'+(c.exploreTotal==null?'<span class="na">n/a</span>':money(c.exploreTotal)+vb)+'</td><td class="num">'+(c.resortTotal==null?'<span class="na">n/a</span>':money(c.resortTotal))+'</td><td class="num">'+(c.groupTotal==null?'<span class="na">n/a</span>':money(c.groupTotal))+'</td>';
       tb.appendChild(tr);
     });
-    $("cmp-count").textContent=fr.length+" of "+(DATES.length*4)+" scenarios shown. Your Planner pick is highlighted. New Feb 10–14 & 18 returns need a Marriott Westin quote (rate table) before totals appear.";
+    $("cmp-count").textContent=fr.length+" of "+(DATES.length*4)+" scenarios shown. Your Planner pick is highlighted. Feb 18 return needs a Marriott Westin quote (rate table) before totals appear.";
     document.querySelectorAll(".cmp th.sortable").forEach(th=>{ th.querySelector(".ind")?.remove();
       if(th.dataset.sort===cmp.sortKey){ const sp=document.createElement("span"); sp.className="ind"; sp.textContent=cmp.sortDir==="asc"?" ▲":" ▼"; th.appendChild(sp); } });
   }
@@ -980,7 +973,7 @@
     $("i-jN").onchange=e=>{ itin.joinerNights=+e.target.value; renderItinTab(); saveState(); };
     $("printBtn").onclick=()=>window.print();
     $("resetBtn").onclick=()=>{ resetState(); openDetails.clear(); try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} try{localStorage.removeItem("crtp8");}catch(e){} syncControls(); render(); toast("Reset to defaults"); };
-    $("snapshot").innerHTML="Pricing snapshot Aug 2026. Westin land = Marriott where quoted (Feb 15–17 & 21); Feb 10–14 & 18 Westin still blank — paste a rate to unlock totals. Flights: verified Google Flights for Feb 15–17 & 21; Feb 10–14 & 18 are provisional midweek estimates — open Kayak links in the flight table and paste live CAD/adult. Resort packages = Costco where quoted (4-night Feb 11–15 / 12–16 / 13–17). Confirm live before booking.";
+    $("snapshot").innerHTML="Pricing snapshot Aug 2026. Westin land = Marriott where quoted (Feb 15–17 & 21); Feb 18 Westin still blank — paste a rate to unlock totals. Flights: verified Google Flights for Feb 15–17 & 21; Feb 18 is a provisional midweek estimate — open Kayak links in the flight table and paste live CAD/adult. Resort packages = Costco where quoted (4-night Feb 11–15 / 12–16 / 13–17). Confirm live before booking.";
   }
   let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2000); }
 
