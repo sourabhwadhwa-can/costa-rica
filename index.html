@@ -34,57 +34,66 @@
 
   .hero{background:linear-gradient(140deg,var(--ocean-deep),var(--teal) 80%);color:#fff;position:relative;overflow:hidden}
   .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 92% -10%,rgba(255,255,255,.18),transparent 55%)}
-  .hero-in{max-width:1120px;margin:0 auto;padding:26px 16px 22px;position:relative;z-index:1}
-  .kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.85;font-weight:600}
-  h1{margin:.22em 0 .1em;font-size:clamp(24px,4.6vw,38px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
-  .hero p{margin:.35em 0 0;max-width:64ch;opacity:.94;font-size:15px}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .hero-in{max-width:1120px;margin:0 auto;padding:18px 16px 16px;position:relative;z-index:1}
+  .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:600}
+  h1{margin:.15em 0 0;font-size:clamp(22px,4.2vw,34px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:.3em 0 0;max-width:64ch;opacity:.94;font-size:14px;line-height:1.4}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
 
-  .tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px;background:var(--sand);padding:10px 0 8px;margin-bottom:4px;border-bottom:1px solid var(--line)}
-  .tab-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font:inherit;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer}
+  .tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px;background:var(--sand);padding:8px 0 8px;margin-bottom:2px;border-bottom:1px solid var(--line)}
+  .tab-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;cursor:pointer}
   .tab-btn:hover{border-color:var(--teal)} .tab-btn.on{background:var(--ocean);border-color:var(--ocean);color:#fff}
   .tab-panel[hidden]{display:none}
 
-  section{margin-top:16px}
+  section{margin-top:12px}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-  .pad{padding:16px}
-  .sec-head{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin:0 0 10px}
-  .sec-head h2{margin:0;font-size:18px;font-weight:750;letter-spacing:-.01em}
-  .sec-head .sub{color:var(--ink-soft);font-size:13px}
+  .pad{padding:14px 16px}
+  .sec-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}
+  .sec-head h2{margin:0;font-size:17px;font-weight:750;letter-spacing:-.01em}
+  .sec-head .sub{color:var(--ink-soft);font-size:12.5px}
   .muted{color:var(--ink-soft)} .small{font-size:13px} .xs{font-size:11px;color:var(--ink-soft)}
 
-  .grid-ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px}
-  label.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:650;color:var(--ink-soft)}
-  select,input[type=number],input[type=text]{font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 9px;width:100%}
+  .grid-ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  label.fld{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:650;color:var(--ink-soft)}
+  label.fld .fld-full{display:inline} label.fld .fld-short{display:none}
+  select,input[type=number],input[type=text]{font:inherit;font-size:14.5px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:7px 8px;width:100%}
   select:focus,input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
-  .toggles{display:flex;flex-wrap:wrap;gap:14px;margin-top:13px;align-items:center}
-  .tg{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none}
-  .tg input{width:17px;height:17px;accent-color:var(--ocean);cursor:pointer}
+  .toggles{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:11px;align-items:center}
+  .tg{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+  .tg input{width:16px;height:16px;accent-color:var(--ocean);cursor:pointer}
   .tg.disabled{opacity:.45;cursor:not-allowed} .tg.disabled input{cursor:not-allowed}
 
-  .desc{margin-top:14px;padding:13px 14px;border-radius:var(--r-sm);background:var(--sand);border:1px solid var(--line);border-left:4px solid var(--coral)}
-  .desc .dtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  .dtag{font-size:11.5px;font-weight:750;padding:2px 9px;border-radius:999px;letter-spacing:.02em}
+  .desc{margin-top:12px;padding:10px 12px;border-radius:var(--r-sm);background:var(--sand);border:1px solid var(--line);border-left:4px solid var(--coral)}
+  .desc .dtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:0}
+  .dtag{font-size:11px;font-weight:750;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
   .dtag.cheap{background:rgba(15,138,82,.15);color:var(--ok)} .dtag.value{background:rgba(18,163,173,.16);color:var(--teal)}
   .dtag.resort{background:rgba(194,65,12,.14);color:var(--warn)} .dtag.warn{background:rgba(194,65,12,.14);color:var(--warn)}
   .dtag.info{background:var(--line-soft);color:var(--ink-soft)}
-  .desc-points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
-  .desc-points li{font-size:13.5px;line-height:1.35}
-  .desc-points li.val{color:var(--teal);font-weight:600;margin-top:3px}
+  .desc-points{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+  .desc-points li{font-size:13px;line-height:1.35}
+  .desc-points li.val{color:var(--teal);font-weight:600;margin-top:2px}
+  details.plan-snap{margin-top:10px;border-radius:var(--r-sm);background:var(--sand);border:1px solid var(--line);border-left:4px solid var(--coral)}
+  details.plan-snap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;font-size:13px;font-weight:650}
+  details.plan-snap>summary::-webkit-details-marker{display:none}
+  details.plan-snap>summary .snap-lab{color:var(--ink-soft);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+  details.plan-snap>summary .dtags{display:flex;flex-wrap:wrap;gap:5px;padding:0;margin:0;flex:1;min-width:0}
+  details.plan-snap .desc-points{padding:0 12px 10px;margin:0}
+  details.plan-snap[open]>summary{border-bottom:1px solid var(--line-soft)}
 
-  .summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:11px 16px}
-  .sm{display:flex;align-items:baseline;gap:8px}
-  .sm .lab{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft)}
-  .sm .val{font-size:21px;font-weight:800;letter-spacing:-.02em}
-  .sm .pp{font-size:11.5px;color:var(--ink-soft)}
-  .sm-div{width:1px;align-self:stretch;background:var(--line)}
-  @media(max-width:640px){.sm-div{display:none}.summary{gap:6px 20px}}
-  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:5px}
+  .summary{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px 14px;padding:10px 14px}
+  .sm{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+  .sm .lab{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft);white-space:nowrap}
+  .sm .val{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .sm .pp{font-size:11px;color:var(--ink-soft)}
+  .sm-div{width:1px;align-self:stretch;background:var(--line);justify-self:center}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;margin-right:4px}
   .dot.explore{background:var(--explore)} .dot.resort{background:var(--resort)}
 
   .break{border:2px solid color-mix(in srgb,var(--ocean) 35%,var(--line))}
-  .ed-btn{margin-left:auto}
+  .sec-head.break-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+  .sec-head.break-head .break-titles{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap;min-width:0;flex:1}
+  .ed-btn{flex:0 0 auto;white-space:nowrap;padding:7px 12px;font-size:13px;margin-left:0}
   .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-sm);max-width:100%}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
   th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
@@ -119,11 +128,16 @@
   .assump label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:650;color:var(--ink-soft)} .assump input{width:150px}
 
   /* misc section */
-  .misc-row{display:grid;grid-template-columns:minmax(0,1fr) 130px 120px auto;gap:8px;align-items:center;margin-bottom:8px}
-  .misc-row .xs{white-space:nowrap}
-  .misc-x{border:1px solid var(--line);background:var(--sand);color:var(--warn);border-radius:var(--r-sm);font-size:16px;line-height:1;font-weight:700;cursor:pointer;padding:6px 10px}
+  .misc-row{display:flex;flex-direction:column;gap:7px;max-width:100%;min-width:0}
+  .misc-row-main{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .misc-row input[type=text]{width:100%;min-width:0}
+  .misc-row select{flex:1 1 120px;min-width:0;max-width:100%}
+  .misc-amt{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
+  .misc-amt input{width:78px;text-align:right}
+  .misc-x{border:1px solid var(--line);background:var(--sand);color:var(--warn);border-radius:var(--r-sm);font-size:16px;line-height:1;font-weight:700;cursor:pointer;padding:6px 10px;flex:0 0 auto}
   .misc-x:hover{border-color:var(--warn)}
-  @media(max-width:560px){.misc-row{grid-template-columns:1fr 1fr;gap:6px}.misc-row input[type=text]{grid-column:1/-1}}
+  td.misc-cell{max-width:0} /* let flex children shrink inside table */
+  .misc-add-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 
   .chan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
   .chan{border:1px solid var(--line);border-radius:var(--r-sm);padding:13px;display:flex;flex-direction:column;gap:7px;background:var(--paper)}
@@ -174,52 +188,76 @@
   .warnbox{background:rgba(194,65,12,.09);border:1px solid rgba(194,65,12,.3);color:var(--warn);border-radius:var(--r-sm);padding:9px 12px;font-size:13px;font-weight:600;margin-top:11px}
   .srcs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px} hr.soft{border:0;border-top:1px solid var(--line-soft);margin:14px 0}
 
+  @media(max-width:900px){
+    .grid-ctrl{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  }
   @media(max-width:600px){
-    .grid-ctrl,.chan-grid{grid-template-columns:1fr}
-    .pad{padding:13px} h1{font-size:26px} th,td{padding:7px 8px;font-size:13px} .sm .val{font-size:20px}
+    .hero-in{padding:12px 14px 12px}
+    h1{font-size:22px;margin:.1em 0 0}
+    .hero p{display:none} /* details live in Planner desc — free the first screen */
+    .chips{display:none}
+    .kicker{font-size:10px;letter-spacing:.1em}
+    .grid-ctrl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    label.fld .fld-full{display:none} label.fld .fld-short{display:inline}
+    label.fld{font-size:11px}
+    select,input[type=number],input[type=text]{font-size:13.5px;padding:7px 7px}
+    .sec-head .sub{display:none}
+    .sec-head.break-head{flex-wrap:wrap;gap:8px}
+    .sec-head.break-head h2{font-size:15px}
+    .ed-btn{width:100%;text-align:center;padding:9px 12px}
+    .ed-btn .ed-full{display:none} .ed-btn .ed-short{display:inline}
+    .summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:9px 10px}
+    .sm-div{display:none}
+    .sm{align-items:center;text-align:center;gap:1px}
+    .sm .lab{font-size:9.5px;letter-spacing:.02em;white-space:normal;line-height:1.2}
+    .sm .val{font-size:15px}
+    .sm .pp{font-size:10px}
+    .chan-grid{grid-template-columns:1fr}
+    .pad{padding:12px} th,td{padding:7px 8px;font-size:13px}
     .col-basis,.col-book{display:none}
     .more{display:inline-flex} .detail.open{display:table-row}
+    .tabs{gap:5px;padding:7px 0} .tab-btn{padding:7px 12px;font-size:13px}
+    .toggles{gap:8px 12px;margin-top:10px} .tg{font-size:12.5px}
+    td.misc-cell{max-width:none}
+    .subrow th{padding-left:14px}
   }
+  .ed-btn .ed-short{display:none}
   @media print{
     body{background:#fff} .hero{background:#0a545d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .tabs,.actions,.btnlink,.toast,.ed-btn,.more{display:none!important} .tab-panel[hidden]{display:block!important} details.sec{break-inside:avoid}
+    .hero p,.chips{display:block!important}
   }
 </style>
 </head>
 <body>
 
 <div class="hero"><div class="hero-in">
-  <div class="kicker">Costa Rica · February 2027 · 4 couples / 8 adults</div>
+  <div class="kicker">Costa Rica · Feb 2027 · 4 couples · CAD / couple</div>
   <h1>Group Trip Cost Planner</h1>
   <p>Two couples do the <b>Explore leg</b> (La Fortuna &amp; Arenal), then all four meet at
      <b>The Westin Reserva Conchal</b> all-inclusive. Every cost is <b>per couple, in CAD</b>.</p>
-  <div class="chips"><span class="chip">✈️ YYZ ⇄ LIR</span><span class="chip">🏝️ Westin Reserva Conchal</span><span class="chip">🌋 La Fortuna explore leg</span><span class="chip">All prices in CAD</span></div>
+  <div class="chips"><span class="chip">✈️ YYZ ⇄ LIR</span><span class="chip">🏝️ Westin Reserva Conchal</span><span class="chip">🌋 La Fortuna explore leg</span></div>
 </div></div>
 
 <div class="wrap">
   <div class="tabs">
     <button class="tab-btn on" data-tab="plan">Planner</button>
-    <button class="tab-btn" data-tab="compare">Compare all scenarios</button>
+    <button class="tab-btn" data-tab="compare">Compare</button>
     <button class="tab-btn" data-tab="itinerary">Itinerary</button>
   </div>
 
   <!-- ============ PLANNER ============ -->
   <div class="tab-panel" data-panel="plan">
     <section class="card pad">
-      <div class="sec-head"><h2>Plan your trip</h2><span class="sub">Set each field — the summary and all costs update live.</span></div>
+      <div class="sec-head"><h2>Plan your trip</h2><span class="sub">Totals update live.</span></div>
       <div class="grid-ctrl">
-        <label class="fld">Return date (fly home from LIR)
-          <select id="endDate">
-            <option value="2027-02-15">Mon Feb 15, 2027</option>
-            <option value="2027-02-16">Tue Feb 16, 2027</option>
-            <option value="2027-02-17">Wed Feb 17, 2027</option>
-            <option value="2027-02-21" selected>Sun Feb 21, 2027</option>
-          </select></label>
-        <label class="fld">Explore leg length
+        <label class="fld"><span class="fld-full">Return date (fly home from LIR)</span><span class="fld-short">Return date</span>
+          <select id="endDate"></select></label>
+        <label class="fld"><span class="fld-full">Explore leg length</span><span class="fld-short">Explore nights</span>
           <select id="exploreNights"><option value="3">3 nights — compressed</option><option value="4" selected>4 nights — full route</option></select></label>
-        <label class="fld">Explore couples · Westin nights
+        <label class="fld"><span class="fld-full">Explore couples · Westin nights</span><span class="fld-short">Explore · Westin</span>
           <select id="aiNights"><option value="3" selected>3 nights</option><option value="4">4 nights</option></select></label>
-        <label class="fld">Resort-only couples · Westin nights
+        <label class="fld"><span class="fld-full">Resort-only couples · Westin nights</span><span class="fld-short">Resort · Westin</span>
           <select id="joinerNights"><option value="3">3 nights</option><option value="4" selected>4 nights</option></select></label>
       </div>
       <div class="toggles">
@@ -227,21 +265,22 @@
         <label class="tg"><input type="checkbox" id="tPackage"> Resort-only: flight + hotel package</label>
         <label class="tg" id="tgTransfer"><input type="checkbox" id="tTransfer"> Add resort-only transfer</label>
       </div>
-      <div class="desc"><div class="dtags" id="dtags"></div><ul class="desc-points" id="desc-points"></ul></div>
       <div class="warnbox" id="availWarn" style="display:none"></div>
     </section>
 
     <section class="card summary" aria-label="Totals per couple">
-      <div class="sm"><span class="lab"><span class="dot explore"></span>Explore couple</span><span class="val" id="s-explore">—</span><span class="pp" id="s-explore-pp"></span></div>
+      <div class="sm"><span class="lab"><span class="dot explore"></span>Explore</span><span class="val" id="s-explore">—</span><span class="pp" id="s-explore-pp"></span></div>
       <div class="sm-div"></div>
       <div class="sm"><span class="lab"><span class="dot resort"></span>Resort-only</span><span class="val" id="s-resort">—</span><span class="pp" id="s-resort-pp"></span></div>
       <div class="sm-div"></div>
-      <div class="sm"><span class="lab">Whole group</span><span class="val" id="s-group">—</span><span class="pp" id="s-group-pp"></span></div>
+      <div class="sm"><span class="lab">Group</span><span class="val" id="s-group">—</span><span class="pp" id="s-group-pp"></span></div>
     </section>
 
     <section class="card pad break">
-      <div class="sec-head"><h2>Cost breakdown — per couple</h2><span class="sub">Per couple, CAD. On phones, tap <b>more</b> for the basis.</span>
-        <button class="btn ed-btn" id="editBtn">✏️ Edit numbers</button></div>
+      <div class="sec-head break-head">
+        <div class="break-titles"><h2>Cost breakdown</h2><span class="sub">Per couple, CAD</span></div>
+        <button class="btn ed-btn" id="editBtn"><span class="ed-full">✏️ Edit numbers</span><span class="ed-short">✏️ Edit</span></button>
+      </div>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Component</th><th class="num"><span class="dot explore"></span>Explore</th><th class="num"><span class="dot resort"></span>Resort-only</th><th class="col-basis">Basis</th><th class="col-book">Book</th></tr></thead>
         <tbody id="breakdown"></tbody>
@@ -252,6 +291,11 @@
       </div>
       <p class="basis" style="margin-top:10px"><span class="tag ver">Verified</span> live-checked · <span class="tag est">Estimate</span> planning figure · <span class="tag opt">Optional</span> toggle above. Tap ▸ on <b>Transport / Meals / Tours</b> to itemise. In <b>Edit numbers</b> every figure is a CAD-per-couple box — type your quote and totals update. Add your own lines in the <b>Misc</b> section below.</p>
     </section>
+
+    <details class="plan-snap">
+      <summary><span class="snap-lab">Plan snapshot</span><span class="dtags" id="dtags"></span></summary>
+      <ul class="desc-points" id="desc-points"></ul>
+    </details>
 
     <section class="card pad">
       <div class="sec-head"><h2>Who is where, and when</h2><span class="sub" id="timing-sub"></span></div>
@@ -290,13 +334,13 @@
 
     <details class="sec"><summary><span class="caret">▶</span> Flight &amp; Westin rate tables <span class="sub">— all dates · editable · CAD</span></summary>
       <div class="card pad" style="margin-top:11px">
-        <p class="small muted" style="margin:0 0 6px"><b>Flights</b> — per adult, round trip (CAD). Explore couples fly the full trip; resort-only fly the shorter Westin window. <span class="edit-hint" style="display:inline;color:var(--teal)">Editing here updates the Compare tab for every date.</span></p>
-        <div class="tbl-wrap"><table><thead><tr><th>Return</th><th class="num">6-night</th><th class="num">7-night</th><th class="num">8-night</th><th class="num">Resort-only</th></tr></thead><tbody id="flightTbl"></tbody></table></div>
+        <p class="small muted" style="margin:0 0 6px"><b>Flights</b> — per adult, round trip (CAD). Explore couples fly the full trip; resort-only fly the shorter Westin window. <span class="tag ver">Verified</span> = Google Flights Aug 2026 · <span class="tag est">Est</span> = provisional until you paste a live Kayak fare (use Search). <span class="edit-hint" style="display:inline;color:var(--teal)">Editing here updates the Compare tab for every date.</span></p>
+        <div class="tbl-wrap"><table><thead><tr><th>Return</th><th class="num">6-night</th><th class="num">7-night</th><th class="num">8-night</th><th class="num">Resort-only</th><th>Search</th></tr></thead><tbody id="flightTbl"></tbody></table></div>
         <hr class="soft">
         <p class="small muted" style="margin:0 0 6px"><b>Westin</b> — CAD/room, 2 adults, before tax (Marriott Deluxe Jr Suite all-inclusive). Blank = not available.</p>
         <div class="tbl-wrap"><table><thead><tr><th>Return</th><th class="num">3-night</th><th class="num">4-night</th></tr></thead><tbody id="westinTbl"></tbody></table></div>
         <hr class="soft">
-        <p class="small muted" style="margin:0 0 6px"><b>Resort-only packages</b> — CAD/couple (2 adults) for flight + hotel + transfers. Used when <b>flight + hotel package</b> is on. Seeded from separate Kayak + Marriott until you paste a real Costco/air+hotel quote. Blank = n/a.</p>
+        <p class="small muted" style="margin:0 0 6px"><b>Resort-only packages</b> — CAD/couple (2 adults) for flight + hotel + transfers. Used when <b>flight + hotel package</b> is on. Costco quotes for 4-night Feb 11–15 / 12–16 / 13–17; other cells fall back to Kayak + Marriott. Blank = n/a.</p>
         <div class="tbl-wrap"><table><thead><tr><th>Return</th><th class="num">3-night</th><th class="num">4-night</th></tr></thead><tbody id="packageTbl"></tbody></table></div>
       </div>
     </details>
@@ -321,7 +365,7 @@
       <div class="sec-head"><h2>Compare every scenario</h2><span class="sub">Filter &amp; sort — read-only, won't change your Planner settings.</span></div>
       <div class="note" style="margin:0 0 12px"><b>Trade-off:</b> <b>Feb 21</b> = cheapest Westin but priciest flights (Family-Day long weekend); mid-week returns flip that. <span class="vb cheap">cheapest</span> = lowest explore-couple cost · <span class="vb value">value</span> = best deal at its trip length. Resort-only couples are costed at <b id="cmp-jn"></b> Westin nights (set in the Planner). Includes your Misc lines. <span id="cmp-pkg-note"></span></div>
       <div class="cmp-filters">
-        <label class="fld">Return date<select id="f-date"><option value="all">All dates</option><option value="2027-02-15">Feb 15</option><option value="2027-02-16">Feb 16</option><option value="2027-02-17">Feb 17</option><option value="2027-02-21">Feb 21</option></select></label>
+        <label class="fld">Return date<select id="f-date"><option value="all">All dates</option></select></label>
         <label class="fld">Explore length<select id="f-eN"><option value="all">All</option><option value="3">3 nights</option><option value="4">4 nights</option></select></label>
         <label class="fld">Westin (explore)<select id="f-aiN"><option value="all">All</option><option value="3">3 nights</option><option value="4">4 nights</option></select></label>
         <label class="fld">Resort-only Westin<select id="f-jN"><option value="3">3 nights</option><option value="4" selected>4 nights</option></select></label>
@@ -348,7 +392,7 @@
     <section class="card pad">
       <div class="sec-head"><h2>Full itinerary for your selection</h2><span class="sub">Pick a scenario — the detailed day-by-day fills in with your dates.</span></div>
       <div class="cmp-filters">
-        <label class="fld">Return date<select id="i-date"><option value="2027-02-15">Feb 15</option><option value="2027-02-16">Feb 16</option><option value="2027-02-17">Feb 17</option><option value="2027-02-21">Feb 21</option></select></label>
+        <label class="fld">Return date<select id="i-date"></select></label>
         <label class="fld">Explore length<select id="i-eN"><option value="3">3 nights</option><option value="4">4 nights</option></select></label>
         <label class="fld">Westin (explore)<select id="i-aiN"><option value="3">3 nights</option><option value="4">4 nights</option></select></label>
         <label class="fld">Resort-only Westin<select id="i-jN"><option value="3">3 nights</option><option value="4">4 nights</option></select></label>
@@ -390,22 +434,44 @@
       {name:"Souvenirs & incidentals",scope:"all",cad:0},
       {name:"Rental car (explore leg)",scope:"explore",cad:0}
     ],
-    westin:{"2027-02-15":{3:null,4:3616},"2027-02-16":{3:2589,4:3616},"2027-02-17":{3:2589,4:3452},"2027-02-21":{3:2178,4:2904}},
-    flights:{"2027-02-15":{6:630,7:660,8:736,joiner:652},"2027-02-16":{6:630,7:630,8:630,joiner:737},"2027-02-17":{6:674,7:652,8:652,joiner:964},"2027-02-21":{6:1123,7:1074,8:1254,joiner:942}},
-    packages:{} // seeded below from flight + Westin (tax-incl.) so package toggle starts near unbundled totals
+    westin:{
+      "2027-02-10":{3:null,4:null},"2027-02-11":{3:null,4:null},"2027-02-12":{3:null,4:null},
+      "2027-02-13":{3:null,4:null},"2027-02-14":{3:null,4:null},
+      "2027-02-15":{3:null,4:3616},"2027-02-16":{3:2589,4:3616},"2027-02-17":{3:2589,4:3452},
+      "2027-02-18":{3:null,4:null},"2027-02-21":{3:2178,4:2904}
+    },
+    // CAD / adult RT. Feb 15–17 & 21 = Google Flights snapshot Aug 2026. Feb 10–14 & 18 = provisional (copied from midweek Feb 16) until live Kayak paste.
+    flights:{
+      "2027-02-10":{6:630,7:630,8:630,joiner:737},
+      "2027-02-11":{6:630,7:630,8:630,joiner:737},
+      "2027-02-12":{6:630,7:630,8:630,joiner:737},
+      "2027-02-13":{6:650,7:650,8:680,joiner:780},
+      "2027-02-14":{6:680,7:700,8:720,joiner:820},
+      "2027-02-15":{6:630,7:660,8:736,joiner:652},
+      "2027-02-16":{6:630,7:630,8:630,joiner:737},
+      "2027-02-17":{6:674,7:652,8:652,joiner:964},
+      "2027-02-18":{6:630,7:630,8:630,joiner:737},
+      "2027-02-21":{6:1123,7:1074,8:1254,joiner:942}
+    },
+    packages:{} // filled below: Costco where quoted, else Kayak+Marriott fallback
   };
-  // Seed resort-only air+hotel package CAD/couple from current separate flight + Marriott math
+  // Package CAD/couple: Costco air+hotel quotes where available; otherwise unbundled flight + Marriott (tax-incl.)
   (()=>{ const fx=DEFAULTS.fx, taxM=1+DEFAULTS.tax/100;
     Object.keys(DEFAULTS.westin).forEach(d=>{ DEFAULTS.packages[d]={};
       [3,4].forEach(n=>{ const w=DEFAULTS.westin[d][n];
         DEFAULTS.packages[d][n]=w==null?null:Math.round((DEFAULTS.flights[d].joiner||0)*2 + w*taxM*fx);
       });
     });
+    // Costco Travel air+hotel (YYZ) CAD/couple — 4-night only
+    DEFAULTS.packages["2027-02-15"][4]=6913; // Feb 11–15
+    DEFAULTS.packages["2027-02-16"][4]=7150; // Feb 12–16
+    DEFAULTS.packages["2027-02-17"][4]=7433; // Feb 13–17
   })();
   const SEL_DEF={endDate:"2027-02-21",exploreNights:4,aiNights:4,joinerNights:4,catamaran:true,package:false,transfer:false,edit:false,expTransport:false,expMeals:false,expTours:false,expMisc:false,tab:"plan"};
   const CMP_DEF={date:"all",eN:"4",aiN:"4",jN:4,availOnly:false,sortKey:"group",sortDir:"asc"};
-  const DATES=["2027-02-15","2027-02-16","2027-02-17","2027-02-21"];
-  const VER=11;   // bump when the cost data shape/defaults change; stale saved cost data is then ignored (prevents blank rows)
+  const DATES=["2027-02-10","2027-02-11","2027-02-12","2027-02-13","2027-02-14","2027-02-15","2027-02-16","2027-02-17","2027-02-18","2027-02-21"];
+  const FLIGHT_VERIFIED=new Set(["2027-02-15","2027-02-16","2027-02-17","2027-02-21"]);
+  const VER=14;   // bump when the cost data shape/defaults change; stale saved cost data is then ignored (prevents blank rows)
 
   let a={}, sel={}, cmp={}, itin={}, openDetails=new Set();
   function resetState(){ a=JSON.parse(JSON.stringify(DEFAULTS)); sel=JSON.parse(JSON.stringify(SEL_DEF)); cmp=JSON.parse(JSON.stringify(CMP_DEF)); itin={endDate:sel.endDate,exploreNights:sel.exploreNights,aiNights:sel.aiNights,joinerNights:sel.joinerNights,catamaran:true}; }
@@ -444,13 +510,14 @@
   function compute(s){
     const fx=a.fx, taxM=1+a.tax/100, eN=s.exploreNights, aiN=s.aiNights, jN=s.joinerNights, total=eN+aiN;
     const usePkg=!!s.package;
-    const wE=a.westin[s.endDate][aiN], wJ=a.westin[s.endDate][jN];
+    const wRow=a.westin[s.endDate]||{}, fRow=a.flights[s.endDate]||{};
+    const wE=wRow[aiN]??null, wJ=wRow[jN]??null;
     const pkgRaw=a.packages?.[s.endDate]?.[jN];
     const pkgJ=pkgRaw==null||pkgRaw===""?null:+pkgRaw;
     const availE=wE!=null;
     const availJLand=wJ!=null;
     const availJ=usePkg?(pkgJ!=null):availJLand;
-    const flightE=(a.flights[s.endDate][total]||0)*2, flightJUnbundled=(a.flights[s.endDate].joiner||0)*2;
+    const flightE=(fRow[total]||0)*2, flightJUnbundled=(fRow.joiner||0)*2;
     const flightJ=usePkg?0:flightJUnbundled;
     const transportE=(+a.transportLIR||0)+(+a.transportWestin||0);
     const lodgingE=(+a.lodgingCoupleNight||0)*eN;
@@ -466,7 +533,7 @@
       :(availJ?flightJUnbundled+wJcadLand+transferJ+cataJ+miscJ:null);
     const groupTotal=(exploreTotal!=null&&resortTotal!=null)?exploreTotal*2+resortTotal*2:null;
     return {eN,aiN,jN,total,availE,availJ,availJLand,usePkg,pkgJ,flightE,flightJ,flightJUnbundled,transportE,lodgingE,mealsE,actE,wEcad,wJcad,wJcadLand,cataE,cataJ,transferJ,miscE,miscJ,exploreTotal,resortTotal,groupTotal,
-      fpaE:a.flights[s.endDate][total]||0, fpaJ:a.flights[s.endDate].joiner||0};
+      fpaE:fRow[total]||0, fpaJ:fRow.joiner||0};
   }
   function allScenarios(jN){
     jN = jN || sel.joinerNights;
@@ -489,12 +556,28 @@
     if(s.exploreNights===3) t.push({c:"info",x:"Compressed explore"});
     return t;
   }
+  function kayakUrl(depIso, retIso){
+    return "https://www.kayak.com/flights/YYZ-LIR/"+depIso+"/"+retIso+"?fs=stops=0;departtime=a0-1200";
+  }
+  function fillDateSelects(){
+    const end=$("endDate"), fd=$("f-date"), id=$("i-date");
+    if(!end.dataset.filled){
+      end.innerHTML=DATES.map(d=>'<option value="'+d+'">'+pretty(shift(d,0))+', 2027</option>').join("");
+      fd.innerHTML='<option value="all">All dates</option>'+DATES.map(d=>'<option value="'+d+'">'+pshort(shift(d,0))+'</option>').join("");
+      id.innerHTML=DATES.map(d=>'<option value="'+d+'">'+pshort(shift(d,0))+'</option>').join("");
+      end.dataset.filled="1";
+    }
+  }
   function syncControls(){
+    fillDateSelects();
     $("endDate").value=sel.endDate; $("exploreNights").value=sel.exploreNights; $("aiNights").value=sel.aiNights; $("joinerNights").value=sel.joinerNights;
     $("tCatamaran").checked=sel.catamaran; $("tPackage").checked=!!sel.package;
     $("tTransfer").checked=sel.transfer; $("tTransfer").disabled=!!sel.package;
     $("tgTransfer").classList.toggle("disabled",!!sel.package);
-    document.body.classList.toggle("edit",sel.edit); $("editBtn").classList.toggle("on",sel.edit); $("editBtn").textContent=sel.edit?"✓ Editing — done":"✏️ Edit numbers";
+    document.body.classList.toggle("edit",sel.edit); $("editBtn").classList.toggle("on",sel.edit);
+    $("editBtn").innerHTML=sel.edit
+      ?'<span class="ed-full">✓ Editing — done</span><span class="ed-short">✓ Done</span>'
+      :'<span class="ed-full">✏️ Edit numbers</span><span class="ed-short">✏️ Edit</span>';
     $("a-fx").value=a.fx; $("a-tax").value=a.tax;
     $("f-date").value=cmp.date; $("f-eN").value=cmp.eN; $("f-aiN").value=cmp.aiN; $("f-jN").value=cmp.jN; $("f-avail").checked=cmp.availOnly;
     $("i-date").value=itin.endDate; $("i-eN").value=itin.exploreNights; $("i-aiN").value=itin.aiNights; $("i-jN").value=itin.joinerNights;
@@ -621,9 +704,12 @@
       bk("Compare below","#"));
     // Flight + hotel package (resort-only) — only when toggle on
     if(sel.package){
-      h+=mainRow("package",'Flight + hotel package <span class="tag est">Est</span>','—',
-        edCell(c.pkgJ!=null?money(c.pkgJ):'n/a', c.pkgJ!=null?cadInput('data-pkg="1"',c.pkgJ,'CAD/couple'):cadInput('data-pkg="1"',0,'CAD/couple')),
-        jN+'-night air+hotel for 2 adults (CAD/couple). Replaces separate joiner flights, Westin, and LIR⇄Westin transfers. Seeded from Kayak+Marriott — paste a real Costco/package quote.',
+      const costcoDates={"2027-02-15":4,"2027-02-16":4,"2027-02-17":4};
+      const isCostco=costcoDates[d]===jN && c.pkgJ!=null;
+      const pkgTag=isCostco?'<span class="tag ver">Costco</span>':'<span class="tag est">Est</span>';
+      h+=mainRow("package",'Flight + hotel package '+pkgTag,'—',
+        edCell(c.pkgJ!=null?money(c.pkgJ):'n/a', cadInput('data-pkg="1"',c.pkgJ!=null?c.pkgJ:0,'CAD/couple')),
+        jN+'-night air+hotel for 2 adults (CAD/couple), transfers included. Replaces separate joiner flights + Westin. '+(isCostco?'Costco Travel quote.':'Fallback = Kayak flight + Marriott Westin (no Costco quote for this date).'),
         bk("Costco","https://www.costcotravel.com/Vacation-Packages/Offers/CRIGUAWESTINRESERVA20201020"));
     }
     // Catamaran
@@ -641,11 +727,12 @@
       const scopeLabel={all:"all couples",explore:"explore only",resort:"resort-only"};
       (a.misc||[]).forEach((m,i)=>{
         if(sel.edit){
-          h+='<tr class="subrow"><td colspan="5"><div class="misc-row">'+
+          h+='<tr class="subrow"><td class="misc-cell" colspan="5"><div class="misc-row">'+
             '<input type="text" data-mn="'+i+'" value="'+esc(m.name)+'" placeholder="Item name">'+
+            '<div class="misc-row-main">'+
             '<select data-ms="'+i+'"><option value="all"'+(m.scope==="all"?" selected":"")+'>All couples</option><option value="explore"'+(m.scope==="explore"?" selected":"")+'>Explore only</option><option value="resort"'+(m.scope==="resort"?" selected":"")+'>Resort-only</option></select>'+
-            '<span style="display:flex;align-items:center;gap:5px"><input type="number" data-mc="'+i+'" value="'+(+m.cad||0)+'" style="text-align:right"><span class="xs">CAD/cpl</span></span>'+
-            '<button class="misc-x" data-mx="'+i+'" title="Remove">×</button></div></td></tr>';
+            '<span class="misc-amt"><input type="number" data-mc="'+i+'" value="'+(+m.cad||0)+'"><span class="xs">CAD/cpl</span></span>'+
+            '<button class="misc-x" data-mx="'+i+'" title="Remove" type="button">×</button></div></div></td></tr>';
         } else {
           const cad=+m.cad||0;
           const ex=((m.scope==="all"||m.scope==="explore")&&cad>0)?money(cad):'—';
@@ -653,8 +740,8 @@
           h+='<tr class="subrow"><th>↳ '+esc(m.name)+' <span class="pill">'+scopeLabel[m.scope]+'</span></th><td class="num">'+ex+'</td><td class="num">'+re+'</td><td class="col-basis basis"></td><td class="col-book"></td></tr>';
         }
       });
-      if(sel.edit) h+='<tr class="subrow"><td colspan="5"><button class="btn" id="misc-add">+ Add item</button> <span class="xs" style="margin-left:8px">Adds '+money(miscSum("explore"))+' / explore couple · '+money(miscSum("resort"))+' / resort-only</span></td></tr>';
-      else if(!(a.misc||[]).some(m=>(+m.cad||0)>0)) h+='<tr class="subrow"><th colspan="5" class="basis" style="font-weight:400">No extras added yet — tap <b>Edit numbers</b> to add travel insurance, tips, a rental car, etc.</th></tr>';
+      if(sel.edit) h+='<tr class="subrow"><td class="misc-cell" colspan="5"><div class="misc-add-row"><button class="btn" id="misc-add" type="button">+ Add item</button> <span class="xs">Adds '+money(miscSum("explore"))+' / explore · '+money(miscSum("resort"))+' / resort-only</span></div></td></tr>';
+      else if(!(a.misc||[]).some(m=>(+m.cad||0)>0)) h+='<tr class="subrow"><th colspan="5" class="basis" style="font-weight:400">No extras added yet — tap <b>Edit</b> to add travel insurance, tips, a rental car, etc.</th></tr>';
     }
     h+='<tr class="grandtot"><th>Total per couple</th><td class="num">'+(c.exploreTotal==null?'—':money(c.exploreTotal))+'</td><td class="num">'+(c.resortTotal==null?'—':money(c.resortTotal))+'</td><td class="col-basis basis">Two adults, CAD.</td><td class="col-book"></td></tr>';
 
@@ -728,9 +815,19 @@
   function renderFlightTbl(){
     const tb=$("flightTbl"); tb.innerHTML="";
     DATES.forEach(d=>{ const tr=document.createElement("tr");
-      tr.innerHTML='<th style="font-weight:600">'+pretty(shift(d,0))+(d===sel.endDate?' <span class="pill">now</span>':'')+'</th>'+fcell(d,6)+fcell(d,7)+fcell(d,8)+fcell(d,"joiner"); tb.appendChild(tr); });
-    function fcell(d,k){ return '<td class="num">'+edCell(money(a.flights[d][k]||0),'<input type="number" data-fd="'+d+'" data-fk="'+k+'" value="'+(a.flights[d][k]??"")+'">')+'</td>'; }
-    tb.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{ a.flights[inp.dataset.fd][inp.dataset.fk]=+inp.value||0; render(); });
+      const ret=shift(d,0);
+      const dep6=iso(shift(d,-6)), depJ=iso(shift(d,-4)); // typical joiner 4n window for search link
+      const tag=FLIGHT_VERIFIED.has(d)?' <span class="tag ver">OK</span>':' <span class="tag est">Est</span>';
+      tr.innerHTML='<th style="font-weight:600">'+pretty(ret)+(d===sel.endDate?' <span class="pill">now</span>':'')+tag+'</th>'+
+        fcell(d,6)+fcell(d,7)+fcell(d,8)+fcell(d,"joiner")+
+        '<td><a class="bk" href="'+kayakUrl(dep6,iso(ret))+'" target="_blank" rel="noopener">Kayak 6n</a><br><a class="bk" href="'+kayakUrl(depJ,iso(ret))+'" target="_blank" rel="noopener">Kayak join</a></td>';
+      tb.appendChild(tr); });
+    function fcell(d,k){ const v=a.flights[d]?.[k];
+      return '<td class="num">'+edCell(money(v||0),'<input type="number" data-fd="'+d+'" data-fk="'+k+'" value="'+(v??"")+'">')+'</td>'; }
+    tb.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{
+      if(!a.flights[inp.dataset.fd]) a.flights[inp.dataset.fd]={};
+      a.flights[inp.dataset.fd][inp.dataset.fk]=+inp.value||0; render();
+    });
   }
   function renderWestinTbl(){
     const tb=$("westinTbl"); tb.innerHTML=""; const fx=a.fx;
@@ -776,7 +873,7 @@
         '<td class="num">'+(c.exploreTotal==null?'<span class="na">n/a</span>':money(c.exploreTotal)+vb)+'</td><td class="num">'+(c.resortTotal==null?'<span class="na">n/a</span>':money(c.resortTotal))+'</td><td class="num">'+(c.groupTotal==null?'<span class="na">n/a</span>':money(c.groupTotal))+'</td>';
       tb.appendChild(tr);
     });
-    $("cmp-count").textContent=fr.length+" of 16 scenarios shown. Your Planner pick is highlighted.";
+    $("cmp-count").textContent=fr.length+" of "+(DATES.length*4)+" scenarios shown. Your Planner pick is highlighted. New Feb 10–14 & 18 returns need a Marriott Westin quote (rate table) before totals appear.";
     document.querySelectorAll(".cmp th.sortable").forEach(th=>{ th.querySelector(".ind")?.remove();
       if(th.dataset.sort===cmp.sortKey){ const sp=document.createElement("span"); sp.className="ind"; sp.textContent=cmp.sortDir==="asc"?" ▲":" ▼"; th.appendChild(sp); } });
   }
@@ -854,7 +951,7 @@
     $("i-jN").onchange=e=>{ itin.joinerNights=+e.target.value; renderItinTab(); saveState(); };
     $("printBtn").onclick=()=>window.print();
     $("resetBtn").onclick=()=>{ resetState(); openDetails.clear(); try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} try{localStorage.removeItem("crtp8");}catch(e){} syncControls(); render(); toast("Reset to defaults"); };
-    $("snapshot").innerHTML="Pricing snapshot Aug 2026. Westin = Marriott Deluxe Jr Suite all-inclusive (verified Feb 17–21; other dates prior Marriott checks). Flights spot-checked on Kayak (nonstop YYZ⇄LIR ≈ CA$1,040 RT). Resort packages seeded from separate flight + Westin until you paste a live Costco/air+hotel quote. Tours / meals / lodging / transport are editable CAD planning estimates — confirm live before booking.";
+    $("snapshot").innerHTML="Pricing snapshot Aug 2026. Westin land = Marriott where quoted (Feb 15–17 & 21); Feb 10–14 & 18 Westin still blank — paste a rate to unlock totals. Flights: verified Google Flights for Feb 15–17 & 21; Feb 10–14 & 18 are provisional midweek estimates — open Kayak links in the flight table and paste live CAD/adult. Resort packages = Costco where quoted (4-night Feb 11–15 / 12–16 / 13–17). Confirm live before booking.";
   }
   let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2000); }
 
